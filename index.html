@@ -370,8 +370,10 @@ setTimeout(function(){
   @media print{
     .no-print{display:none!important}
     .print-paper{box-shadow:none;border:none;max-width:100%;padding:0}
-    .page{display:none!important}
-    #page-invoice{display:block!important}
+    body.printing-invoice .page{display:none!important}
+    body.printing-invoice #invoice-zone{display:block!important;margin:0}
+    body.printing-invoice .sidebar,body.printing-invoice .topbar{display:none!important}
+    body.printing-invoice .main{margin:0}
   }
 </style>
 <noscript><style>.page{display:block!important}</style></noscript>
@@ -394,12 +396,11 @@ setTimeout(function(){
       <div class="nav-label">Nghiệp vụ</div>
       <button class="nav-item" data-page="staff"><span class="ic">👥</span> Nhân viên <span class="badge-count" id="cnt-staff">0</span></button>
       <button class="nav-item" data-page="customer"><span class="ic">🧑‍🤝‍🧑</span> Khách hàng <span class="badge-count" id="cnt-cus">0</span></button>
-      <button class="nav-item" data-page="order"><span class="ic">🧾</span> Đặt đơn hàng <span class="badge-count" id="cnt-order">0</span></button>
+      <button class="nav-item" data-page="order"><span class="ic">🧾</span> Đơn hàng &amp; Hoá đơn <span class="badge-count" id="cnt-order">0</span></button>
       <button class="nav-item" data-page="import"><span class="ic">🚚</span> Nhập bình nước</button>
       <button class="nav-item" data-page="stock"><span class="ic">📦</span> Kho & vỏ bình</button>
       <div class="nav-label">Tài chính</div>
       <button class="nav-item" data-page="finance"><span class="ic">💰</span> Thu · Chi · Nợ</button>
-      <button class="nav-item" data-page="invoice"><span class="ic">🖨️</span> Hoá đơn</button>
       <button class="nav-item" data-page="call"><span class="ic">📞</span> Cuộc gọi <span class="badge-count" id="call-badge" style="display:none"></span></button>
     </nav>
     <div class="sidebar-foot">Dữ liệu lưu tự động trên trình duyệt<br>Phiên bản 1.0 · 2026</div>
@@ -428,50 +429,98 @@ setTimeout(function(){
     <div class="chip blue">💵</div>
     <div>
       <div class="label">Doanh thu tháng</div>
-      <div class="value">8.575.000 ₫</div>
+      <div class="value">23.342.000 ₫</div>
       <div class="note">14 đơn hàng trong tháng</div>
     </div>
   </div><div class="stat">
     <div class="chip green">🧾</div>
     <div>
-      <div class="label">Đơn hôm nay</div>
-      <div class="value">3 đơn</div>
-      <div class="note">Tổng tiền: 1.755.000 ₫</div>
+      <div class="label">Đơn hàng</div>
+      <div class="value">14 phiếu</div>
+      <div class="note">Hôm nay: 3 đơn · 5.670.000 ₫</div>
     </div>
   </div><div class="stat">
     <div class="chip amber">⚠️</div>
     <div>
       <div class="label">Tổng nợ phải thu</div>
-      <div class="value">19.742.000 ₫</div>
-      <div class="note">7 khách còn nợ</div>
+      <div class="value">70.075.184 ₫</div>
+      <div class="note">Sổ KH: 50.333.184 ₫ · Danh sách: 19.742.000 ₫</div>
     </div>
   </div><div class="stat">
-    <div class="chip violet">📦</div>
-    <div>
-      <div class="label">Bình còn trong kho</div>
-      <div class="value">757 bình</div>
-      <div class="note">Vỏ đang cược: 1.490 vỏ</div>
-    </div>
-  </div><div class="stat">
-    <div class="chip green">🧑‍🤝‍🧑</div>
+    <div class="chip violet">🧑‍🤝‍🧑</div>
     <div>
       <div class="label">Khách hàng</div>
-      <div class="value">10 KH</div>
-      <div class="note">6 nhân viên</div>
+      <div class="value">3.999 KH</div>
+      <div class="note">Láng Hạ 3.989 · khác 10</div>
     </div>
   </div><div class="stat">
-    <div class="chip red">🚚</div>
+    <div class="chip blue">📞</div>
     <div>
-      <div class="label">Nhập trong tháng</div>
-      <div class="value">29.951.000 ₫</div>
-      <div class="note">Chi phí nhập bình</div>
+      <div class="label">Cuộc gọi</div>
+      <div class="value">0 cuộc</div>
+      <div class="note">Hôm nay: 0 cuộc</div>
+    </div>
+  </div><div class="stat">
+    <div class="chip red">📦</div>
+    <div>
+      <div class="label">Tồn kho / Nhập tháng</div>
+      <div class="value">757 bình</div>
+      <div class="note">Vỏ cược 1.490 · nhập 29.951.000 ₫</div>
     </div>
   </div></div>
         <div class="card no-print" id="dash-sync-card" style="margin-bottom:18px">
           <div class="card-b" style="display:flex;gap:13px;align-items:center;flex-wrap:wrap;padding:13px 19px">
             <b style="font-size:13px">🔗 Nguồn dữ liệu (đồng bộ với bảng điều khiển):</b>
-            <span class="muted" id="dash-sync" style="font-size:12.5px"></span>
+            <span class="muted" id="dash-sync" style="font-size:12.5px">📒 Sổ KH Láng Hạ <b>3.989</b> · 🧑‍🤝‍🧑 Danh sách & Excel <b>10</b> · 🧾 Phiếu hàng <b>14</b> · 🚚 Nhập kho <b>12</b> · 💰 Sổ thu chi <b>34</b> · 📞 Cuộc gọi <b>0</b></span>
             <button class="btn btn-primary btn-sm" style="margin-left:auto" onclick="dongBoTatCa(true)">🔄 Đồng bộ ngay</button>
+          </div>
+        </div>
+
+        <div class="card" id="dash-debt-card" style="margin-bottom:18px">
+          <div class="card-h">
+            <h3>💰 Công nợ phải thu (nợ tiền · nợ vỏ)</h3>
+            <div class="spacer muted" style="font-size:12px">Số liệu đến ngày <b id="dash-debt-asof">—</b></div>
+          </div>
+          <div class="card-b">
+            <div class="stats-grid" id="dash-debt-chips" style="margin-bottom:15px"><div class="stat">
+    <div class="chip amber">⚠️</div>
+    <div>
+      <div class="label">KH còn nợ tiền</div>
+      <div class="value">106 KH</div>
+      <div class="note">Số khách đang còn nợ tiền</div>
+    </div>
+  </div><div class="stat">
+    <div class="chip red">💵</div>
+    <div>
+      <div class="label">Tổng nợ tiền</div>
+      <div class="value">70.075.184 ₫</div>
+      <div class="note">Nợ của toàn bộ khách hàng</div>
+    </div>
+  </div><div class="stat">
+    <div class="chip violet">🫙</div>
+    <div>
+      <div class="label">Tổng nợ vỏ</div>
+      <div class="value">1.593 vỏ</div>
+      <div class="note">Vỏ bình khách đang nợ</div>
+    </div>
+  </div><div class="stat">
+    <div class="chip blue">📒</div>
+    <div>
+      <div class="label">KH có nợ vỏ</div>
+      <div class="value">160 KH</div>
+      <div class="note">Số khách còn nợ vỏ</div>
+    </div>
+  </div></div>
+            <div class="split-2">
+              <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:13px 17px">
+                <b style="font-size:12.8px;color:#92400e">💰 Nợ tiền cao nhất</b>
+                <div id="dash-no-tien" style="margin-top:7px"><div class="topno-row"><span>KH010 · Siêu thị Nhật Nam</span><b class="money red">8.140.000 ₫</b></div><div class="topno-row"><span>KH006 · Nhà hàng Sen Vàng</span><b class="money red">5.620.000 ₫</b></div><div class="topno-row"><span>KH002 · Công ty TNHH Minh Long</span><b class="money red">3.250.000 ₫</b></div><div class="topno-row"><span>KH004 · Quán Phê Cà Phê</span><b class="money red">1.870.000 ₫</b></div><div class="topno-row"><span>TH - 01926 · Phòng Học Sinh - Phòng Tổ </span><b class="money red">1.850.000 ₫</b></div><div class="topno-row"><span>CT - 01527 · NR</span><b class="money red">1.800.000 ₫</b></div></div>
+              </div>
+              <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:13px 17px">
+                <b style="font-size:12.8px;color:#1e40af">🫙 Nợ vỏ cao nhất</b>
+                <div id="dash-no-vo" style="margin-top:7px"><div class="topno-row"><span>TH - 01926 · Phòng Học Sinh - Phòng Tổ </span><b class="money blue">311 vỏ</b></div><div class="topno-row"><span>KH010 · Siêu thị Nhật Nam</span><b class="money blue">120 vỏ</b></div><div class="topno-row"><span>KH006 · Nhà hàng Sen Vàng</span><b class="money blue">95 vỏ</b></div><div class="topno-row"><span>KH002 · Công ty TNHH Minh Long</span><b class="money blue">80 vỏ</b></div><div class="topno-row"><span>VP - 02932 · Cty H Plus</span><b class="money blue">74 vỏ</b></div><div class="topno-row"><span>KH004 · Quán Phê Cà Phê</span><b class="money blue">42 vỏ</b></div></div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -590,9 +639,9 @@ setTimeout(function(){
       <td><b>PD2609-041</b></td>
       <td>29/09/2026</td>
       <td>Công ty TNHH Minh Long</td>
-      <td class="muted">Bình nước tinh khiết 20L</td>
+      <td class="muted">Lavie</td>
       <td class="num">30</td>
-      <td class="num money blue">660.000 ₫</td>
+      <td class="num money blue">2.190.000 ₫</td>
       <td>Nguyễn Văn An</td>
       <td class="center"><span class="badge green">Đã giao</span></td>
     </tr>
@@ -600,9 +649,9 @@ setTimeout(function(){
       <td><b>PD2609-040</b></td>
       <td>29/09/2026</td>
       <td>Quán Phê Cà Phê</td>
-      <td class="muted">Thùng nước 1.5L (12 chai)</td>
+      <td class="muted">Lavie thùng 1.5L</td>
       <td class="num">12</td>
-      <td class="num money blue">780.000 ₫</td>
+      <td class="num money blue">1.500.000 ₫</td>
       <td>Trần Thị Bích</td>
       <td class="center"><span class="badge green">Đã giao</span></td>
     </tr>
@@ -610,9 +659,9 @@ setTimeout(function(){
       <td><b>PD2609-039</b></td>
       <td>29/09/2026</td>
       <td>Nhà hàng Sen Vàng</td>
-      <td class="muted">Bình nước tinh khiết 20L</td>
+      <td class="muted">Lavie</td>
       <td class="num">45</td>
-      <td class="num money blue">990.000 ₫</td>
+      <td class="num money blue">3.285.000 ₫</td>
       <td>Hoàng Văn Em</td>
       <td class="center"><span class="badge green">Đã giao</span></td>
     </tr>
@@ -620,9 +669,9 @@ setTimeout(function(){
       <td><b>PD2609-038</b></td>
       <td>29/09/2026</td>
       <td>Phòng khám An Khang</td>
-      <td class="muted">Bình nước khoáng 20L</td>
+      <td class="muted">Viva</td>
       <td class="num">20</td>
-      <td class="num money blue">560.000 ₫</td>
+      <td class="num money blue">1.500.000 ₫</td>
       <td>Nguyễn Văn An</td>
       <td class="center"><span class="badge blue">Đang giao</span></td>
     </tr>
@@ -630,9 +679,9 @@ setTimeout(function(){
       <td><b>PD2609-037</b></td>
       <td>28/09/2026</td>
       <td>Chị Nguyễn Thu Hà</td>
-      <td class="muted">Bình nước tinh khiết 20L</td>
+      <td class="muted">Lavie</td>
       <td class="num">18</td>
-      <td class="num money blue">396.000 ₫</td>
+      <td class="num money blue">1.314.000 ₫</td>
       <td>Trần Thị Bích</td>
       <td class="center"><span class="badge green">Đã giao</span></td>
     </tr>
@@ -640,9 +689,9 @@ setTimeout(function(){
       <td><b>PD2609-036</b></td>
       <td>28/09/2026</td>
       <td>Siêu thị Nhật Nam</td>
-      <td class="muted">Bình nước 5L</td>
+      <td class="muted">Lavie thùng 5l</td>
       <td class="num">25</td>
-      <td class="num money blue">875.000 ₫</td>
+      <td class="num money blue">2.750.000 ₫</td>
       <td>Hoàng Văn Em</td>
       <td class="center"><span class="badge green">Đã giao</span></td>
     </tr>
@@ -650,9 +699,9 @@ setTimeout(function(){
       <td><b>PD2609-035</b></td>
       <td>28/09/2026</td>
       <td>Quán Phê Cà Phê</td>
-      <td class="muted">Bình nước tinh khiết 20L</td>
+      <td class="muted">Lavie</td>
       <td class="num">22</td>
-      <td class="num money blue">484.000 ₫</td>
+      <td class="num money blue">1.606.000 ₫</td>
       <td>Nguyễn Văn An</td>
       <td class="center"><span class="badge green">Đã giao</span></td>
     </tr></tbody>
@@ -1229,311 +1278,31 @@ setTimeout(function(){
     <div class="chip blue">🧑‍🤝‍🧑</div>
     <div>
       <div class="label">Tổng khách hàng</div>
-      <div class="value">10 KH</div>
-      <div class="note">7 KH còn nợ tiền</div>
+      <div class="value">3.999 KH</div>
+      <div class="note">Sổ Láng Hạ 3.989 · danh sách khác 10</div>
     </div>
   </div><div class="stat">
-    <div class="chip amber">⚠️</div>
+    <div class="chip green">📱</div>
     <div>
-      <div class="label">Tổng tiền đang nợ</div>
-      <div class="value">19.742.000 ₫</div>
-      <div class="note">Cần thu hồi công nợ</div>
+      <div class="label">Có số điện thoại</div>
+      <div class="value">3.959 KH</div>
+      <div class="note">Tổng số điện thoại: 5.557</div>
     </div>
   </div><div class="stat">
-    <div class="chip green">✅</div>
+    <div class="chip violet">🏷️</div>
     <div>
-      <div class="label">Tổng tiền đã trả</div>
-      <div class="value">166.404.000 ₫</div>
-      <div class="note">Lũy kế đã thanh toán</div>
+      <div class="label">Nhóm đông nhất</div>
+      <div class="value">NR (2.526)</div>
+      <div class="note">Phân loại khách hàng theo nhóm</div>
     </div>
   </div><div class="stat">
-    <div class="chip violet">🫙</div>
+    <div class="chip amber">🗓️</div>
     <div>
-      <div class="label">Vỏ đang cược ngoài</div>
-      <div class="value">411 vỏ</div>
-      <div class="note">7.663 bình đã bán</div>
+      <div class="label">Số liệu đến ngày</div>
+      <div class="value">19/09/2026</div>
+      <div class="note">Sổ Kho Láng Hạ T9/2026</div>
     </div>
   </div></div>
-        <div class="card">
-          <div class="card-h">
-            <h3>🧑‍🤝‍🧑 Danh sách khách hàng</h3>
-            <div class="spacer toolbar">
-              <div class="search-box"><span class="ic">🔍</span>
-                <input id="search-cus" placeholder="Tìm tên, mã KH, SĐT..." oninput="renderCustomers()">
-              </div>
-              <select class="btn btn-ghost btn-sm" id="filter-cus-debt" onchange="renderCustomers()" style="padding:8px 12px">
-                <option value="">Tất cả</option>
-                <option value="debt">Còn nợ tiền</option>
-                <option value="shell">Còn nợ vỏ</option>
-              </select>
-              <button class="btn btn-primary btn-sm" onclick="openForm('customer')">＋ Thêm khách hàng</button>
-            </div>
-          </div>
-          <div class="table-wrap" style="border:none;border-radius:0">
-            <table style="min-width:1180px">
-              <thead><tr>
-                <th>Khách hàng</th><th>Liên hệ</th><th>Địa chỉ</th>
-                <th class="num">Tổng bình đã mua</th><th>Tần suất mua</th><th>Loại bình hay mua</th>
-                <th class="num">Vỏ đang cược</th><th class="num">Vỏ đã trả</th>
-                <th class="num">Tiền nợ</th><th class="num">Đã trả</th><th>Mua gần nhất</th><th class="center">Thao tác</th>
-              </tr></thead>
-              <tbody id="cus-table"><tr>
-      <td>
-        <div class="name-cell">
-          <div class="avatar" style="background:#059669">TH</div>
-          <div><div class="nm">Chị Nguyễn Thu Hà</div><div class="code">KH001</div></div>
-        </div>
-      </td>
-      <td>
-        <div class="muted" style="margin-bottom:4px">0912 345 678</div>
-        <a class="btn-call" href="tel:0912345678">📞 Gọi</a>
-      </td>
-      <td class="muted" style="max-width:220px">Số 12, ngõ 45 Phố Vọng, Hai Bà Trưng, Hà Nội</td>
-      <td class="num money blue">428</td>
-      <td><span class="badge violet">12 lần/tháng</span></td>
-      <td class="muted">Bình 20L tinh khiết</td>
-      <td class="num"><b>14</b></td>
-      <td class="num">414</td>
-      <td class="num money green">0 ₫</td>
-      <td class="num money green">9.416.000 ₫</td>
-      <td class="muted">28/09/2026</td>
-      <td class="center">
-        <button class="icon-btn" title="Sửa" onclick="openForm('customer', 0)">✏️</button>
-        <button class="icon-btn del" title="Xóa" onclick="deleteRec('customers', 0, 'Chị Nguyễn Thu Hà')">🗑️</button>
-      </td>
-    </tr><tr>
-      <td>
-        <div class="name-cell">
-          <div class="avatar" style="background:#d97706">ML</div>
-          <div><div class="nm">Công ty TNHH Minh Long</div><div class="code">KH002</div></div>
-        </div>
-      </td>
-      <td>
-        <div class="muted" style="margin-bottom:4px">0243 556 7788</div>
-        <a class="btn-call" href="tel:02435567788">📞 Gọi</a>
-      </td>
-      <td class="muted" style="max-width:220px">Tòa nhà Sunrise, 23 Nguyễn Tuân, Thanh Xuân, Hà Nội</td>
-      <td class="num money blue">1.260</td>
-      <td><span class="badge violet">20 lần/tháng</span></td>
-      <td class="muted">Bình 20L tinh khiết</td>
-      <td class="num"><b>80</b></td>
-      <td class="num">1.180</td>
-      <td class="num money red">3.250.000 ₫</td>
-      <td class="num money green">24.500.000 ₫</td>
-      <td class="muted">29/09/2026</td>
-      <td class="center">
-        <button class="icon-btn" title="Sửa" onclick="openForm('customer', 1)">✏️</button>
-        <button class="icon-btn del" title="Xóa" onclick="deleteRec('customers', 1, 'Công ty TNHH Minh Long')">🗑️</button>
-      </td>
-    </tr><tr>
-      <td>
-        <div class="name-cell">
-          <div class="avatar" style="background:#dc2626">QH</div>
-          <div><div class="nm">Anh Trần Quang Huy</div><div class="code">KH003</div></div>
-        </div>
-      </td>
-      <td>
-        <div class="muted" style="margin-bottom:4px">0988 221 133</div>
-        <a class="btn-call" href="tel:0988221133">📞 Gọi</a>
-      </td>
-      <td class="muted" style="max-width:220px">P.1204 CT2 Trung Hòa Nhân Chính, Cầu Giấy, Hà Nội</td>
-      <td class="num money blue">236</td>
-      <td><span class="badge violet">8 lần/tháng</span></td>
-      <td class="muted">Bình khoáng 20L</td>
-      <td class="num"><b>8</b></td>
-      <td class="num">228</td>
-      <td class="num money red">420.000 ₫</td>
-      <td class="num money green">5.800.000 ₫</td>
-      <td class="muted">27/09/2026</td>
-      <td class="center">
-        <button class="icon-btn" title="Sửa" onclick="openForm('customer', 2)">✏️</button>
-        <button class="icon-btn del" title="Xóa" onclick="deleteRec('customers', 2, 'Anh Trần Quang Huy')">🗑️</button>
-      </td>
-    </tr><tr>
-      <td>
-        <div class="name-cell">
-          <div class="avatar" style="background:#0d9488">CP</div>
-          <div><div class="nm">Quán Phê Cà Phê</div><div class="code">KH004</div></div>
-        </div>
-      </td>
-      <td>
-        <div class="muted" style="margin-bottom:4px">0904 556 677</div>
-        <a class="btn-call" href="tel:0904556677">📞 Gọi</a>
-      </td>
-      <td class="muted" style="max-width:220px">Số 88 Lò Đúc, Hai Bà Trưng, Hà Nội</td>
-      <td class="num money blue">890</td>
-      <td><span class="badge violet">26 lần/tháng</span></td>
-      <td class="muted">Bình 20L + Thùng 1.5L</td>
-      <td class="num"><b>42</b></td>
-      <td class="num">848</td>
-      <td class="num money red">1.870.000 ₫</td>
-      <td class="num money green">19.230.000 ₫</td>
-      <td class="muted">29/09/2026</td>
-      <td class="center">
-        <button class="icon-btn" title="Sửa" onclick="openForm('customer', 3)">✏️</button>
-        <button class="icon-btn del" title="Xóa" onclick="deleteRec('customers', 3, 'Quán Phê Cà Phê')">🗑️</button>
-      </td>
-    </tr><tr>
-      <td>
-        <div class="name-cell">
-          <div class="avatar" style="background:#c026d3">TM</div>
-          <div><div class="nm">Bà Lê Thị Mai</div><div class="code">KH005</div></div>
-        </div>
-      </td>
-      <td>
-        <div class="muted" style="margin-bottom:4px">0915 778 899</div>
-        <a class="btn-call" href="tel:0915778899">📞 Gọi</a>
-      </td>
-      <td class="muted" style="max-width:220px">Số 5, ngõ 168 Kim Ngưu, Hai Bà Trưng, Hà Nội</td>
-      <td class="num money blue">152</td>
-      <td><span class="badge violet">6 lần/tháng</span></td>
-      <td class="muted">Bình 20L tinh khiết</td>
-      <td class="num"><b>6</b></td>
-      <td class="num">146</td>
-      <td class="num money green">0 ₫</td>
-      <td class="num money green">3.344.000 ₫</td>
-      <td class="muted">25/09/2026</td>
-      <td class="center">
-        <button class="icon-btn" title="Sửa" onclick="openForm('customer', 4)">✏️</button>
-        <button class="icon-btn del" title="Xóa" onclick="deleteRec('customers', 4, 'Bà Lê Thị Mai')">🗑️</button>
-      </td>
-    </tr><tr>
-      <td>
-        <div class="name-cell">
-          <div class="avatar" style="background:#ea580c">SV</div>
-          <div><div class="nm">Nhà hàng Sen Vàng</div><div class="code">KH006</div></div>
-        </div>
-      </td>
-      <td>
-        <div class="muted" style="margin-bottom:4px">0982 334 455</div>
-        <a class="btn-call" href="tel:0982334455">📞 Gọi</a>
-      </td>
-      <td class="muted" style="max-width:220px">Số 214 Âu Cơ, Tây Hồ, Hà Nội</td>
-      <td class="num money blue">1.545</td>
-      <td><span class="badge violet">28 lần/tháng</span></td>
-      <td class="muted">Bình 20L + Bình 5L</td>
-      <td class="num"><b>95</b></td>
-      <td class="num">1.450</td>
-      <td class="num money red">5.620.000 ₫</td>
-      <td class="num money green">34.180.000 ₫</td>
-      <td class="muted">29/09/2026</td>
-      <td class="center">
-        <button class="icon-btn" title="Sửa" onclick="openForm('customer', 5)">✏️</button>
-        <button class="icon-btn del" title="Xóa" onclick="deleteRec('customers', 5, 'Nhà hàng Sen Vàng')">🗑️</button>
-      </td>
-    </tr><tr>
-      <td>
-        <div class="name-cell">
-          <div class="avatar" style="background:#0284c7">MT</div>
-          <div><div class="nm">Anh Đỗ Minh Tuấn</div><div class="code">KH007</div></div>
-        </div>
-      </td>
-      <td>
-        <div class="muted" style="margin-bottom:4px">0966 889 900</div>
-        <a class="btn-call" href="tel:0966889900">📞 Gọi</a>
-      </td>
-      <td class="muted" style="max-width:220px">P.703 chung cư Golden West, Lê Văn Thiêm, Thanh Xuân</td>
-      <td class="num money blue">98</td>
-      <td><span class="badge violet">4 lần/tháng</span></td>
-      <td class="muted">Thùng 500ml</td>
-      <td class="num"><b>0</b></td>
-      <td class="num">98</td>
-      <td class="num money red">156.000 ₫</td>
-      <td class="num money green">2.232.000 ₫</td>
-      <td class="muted">22/09/2026</td>
-      <td class="center">
-        <button class="icon-btn" title="Sửa" onclick="openForm('customer', 6)">✏️</button>
-        <button class="icon-btn del" title="Xóa" onclick="deleteRec('customers', 6, 'Anh Đỗ Minh Tuấn')">🗑️</button>
-      </td>
-    </tr><tr>
-      <td>
-        <div class="name-cell">
-          <div class="avatar" style="background:#7c3aed">AK</div>
-          <div><div class="nm">Phòng khám An Khang</div><div class="code">KH008</div></div>
-        </div>
-      </td>
-      <td>
-        <div class="muted" style="margin-bottom:4px">0246 222 3344</div>
-        <a class="btn-call" href="tel:02462223344">📞 Gọi</a>
-      </td>
-      <td class="muted" style="max-width:220px">Số 39 Thái Hà, Đống Đa, Hà Nội</td>
-      <td class="num money blue">640</td>
-      <td><span class="badge violet">18 lần/tháng</span></td>
-      <td class="muted">Bình 20L tinh khiết</td>
-      <td class="num"><b>36</b></td>
-      <td class="num">604</td>
-      <td class="num money green">0 ₫</td>
-      <td class="num money green">14.080.000 ₫</td>
-      <td class="muted">28/09/2026</td>
-      <td class="center">
-        <button class="icon-btn" title="Sửa" onclick="openForm('customer', 7)">✏️</button>
-        <button class="icon-btn del" title="Xóa" onclick="deleteRec('customers', 7, 'Phòng khám An Khang')">🗑️</button>
-      </td>
-    </tr><tr>
-      <td>
-        <div class="name-cell">
-          <div class="avatar" style="background:#059669">TT</div>
-          <div><div class="nm">Chị Đặng Thu Trang</div><div class="code">KH009</div></div>
-        </div>
-      </td>
-      <td>
-        <div class="muted" style="margin-bottom:4px">0936 445 566</div>
-        <a class="btn-call" href="tel:0936445566">📞 Gọi</a>
-      </td>
-      <td class="muted" style="max-width:220px">Số 17, ngõ 297 Đội Cấn, Ba Đình, Hà Nội</td>
-      <td class="num money blue">204</td>
-      <td><span class="badge violet">7 lần/tháng</span></td>
-      <td class="muted">Bình 20L + Thùng 350ml</td>
-      <td class="num"><b>10</b></td>
-      <td class="num">194</td>
-      <td class="num money red">286.000 ₫</td>
-      <td class="num money green">4.502.000 ₫</td>
-      <td class="muted">26/09/2026</td>
-      <td class="center">
-        <button class="icon-btn" title="Sửa" onclick="openForm('customer', 8)">✏️</button>
-        <button class="icon-btn del" title="Xóa" onclick="deleteRec('customers', 8, 'Chị Đặng Thu Trang')">🗑️</button>
-      </td>
-    </tr><tr>
-      <td>
-        <div class="name-cell">
-          <div class="avatar" style="background:#d97706">NN</div>
-          <div><div class="nm">Siêu thị Nhật Nam</div><div class="code">KH010</div></div>
-        </div>
-      </td>
-      <td>
-        <div class="muted" style="margin-bottom:4px">0243 888 9900</div>
-        <a class="btn-call" href="tel:02438889900">📞 Gọi</a>
-      </td>
-      <td class="muted" style="max-width:220px">Số 479 Nguyễn Khang, Cầu Giấy, Hà Nội</td>
-      <td class="num money blue">2.210</td>
-      <td><span class="badge violet">30 lần/tháng</span></td>
-      <td class="muted">Tất cả các loại</td>
-      <td class="num"><b>120</b></td>
-      <td class="num">2.090</td>
-      <td class="num money red">8.140.000 ₫</td>
-      <td class="num money green">49.120.000 ₫</td>
-      <td class="muted">29/09/2026</td>
-      <td class="center">
-        <button class="icon-btn" title="Sửa" onclick="openForm('customer', 9)">✏️</button>
-        <button class="icon-btn del" title="Xóa" onclick="deleteRec('customers', 9, 'Siêu thị Nhật Nam')">🗑️</button>
-      </td>
-    </tr></tbody>
-              <tfoot id="cus-foot"><tr>
-    <td colspan="3">TỔNG CỘNG (10 khách hàng)</td>
-    <td class="num">7.663</td>
-    <td colspan="2"></td>
-    <td class="num">411</td>
-    <td class="num">7.252</td>
-    <td class="num">19.742.000 ₫</td>
-    <td class="num">166.404.000 ₫</td>
-    <td colspan="2"></td>
-  </tr></tfoot>
-            </table>
-          </div>
-        </div>
-      </section>
-
-
         <div class="card" id="sokh-card" style="margin-top:18px">
           <div class="card-h">
             <h3>📒 Sổ khách hàng Kho Láng Hạ — T9/2026</h3>
@@ -1552,7 +1321,7 @@ setTimeout(function(){
             </div>
           </div>
           <div class="card-b">
-            <div class="sokh-summary" id="sokh-summary"><div class="sokh-chip"><div class="v">3.989</div><div class="l">👥 Tổng khách hàng</div></div><div class="sokh-chip"><div class="v">99 KH</div><div class="l">⚠️ KH còn nợ tiền</div></div><div class="sokh-chip"><div class="v">50.333.184 ₫</div><div class="l">💵 Tổng nợ tiền</div></div><div class="sokh-chip"><div class="v">1.182 vỏ</div><div class="l">🫙 Tổng nợ vỏ</div></div><div class="sokh-chip"><div class="v">151 KH</div><div class="l">📒 KH có nợ vỏ</div></div><div class="sokh-chip"><div class="v">19/09/2026</div><div class="l">🗓️ Số liệu đến ngày</div></div></div>
+            <div class="sokh-summary" id="sokh-summary"><div class="sokh-chip"><div class="v">3.999</div><div class="l">👥 Tổng khách hàng</div></div><div class="sokh-chip"><div class="v">3.959 KH</div><div class="l">📱 Có số điện thoại</div></div><div class="sokh-chip"><div class="v">NR · Kho K2</div><div class="l">🏷️ Nhóm / Kho</div></div><div class="sokh-chip"><div class="v">19/09/2026</div><div class="l">🗓️ Số liệu đến ngày</div></div></div>
             <div class="table-wrap">
               <table style="min-width:1120px">
                 <thead><tr>
@@ -1568,22 +1337,13 @@ setTimeout(function(){
                   <th class="center">Thao tác</th>
                 </tr></thead>
                 <tbody id="sokh-body"><tr><td class="mono"><b>BV - 03566</b></td><td><span class="badge gray">BV</span></td><td class="center">K2</td><td><b>BV</b></td><td class="muted ell" title="78 Trần Duy Hưng">78 Trần Duy Hưng</td><td><div class="muted mono" style="margin-bottom:4px">—</div></td><td class="muted ell" title="Lavie up 72k">Lavie up 72k</td><td class="num money ">—</td><td class="num money ">—</td><td class="center"><button class="icon-btn" title="Xem hồ sơ" onclick="hosoKhach('BV - 03566')">👤</button></td></tr><tr><td class="mono"><b>BV - 03860</b></td><td><span class="badge gray">BV</span></td><td class="center">K2</td><td><b>Viện Châm Cứu Trung Ương</b></td><td class="muted ell" title="Sảnh Tòa Nhà 11 Tầng 49 Thái Thịnh ( quầy AnCare )">Sảnh Tòa Nhà 11 Tầng 49 Thái Thịnh ( quầy AnCare )</td><td><div class="muted mono" style="margin-bottom:4px">0982.683.486</div><a class="btn-call" href="tel:0982683486">📞 Gọi</a></td><td class="muted ell" title="Lavie vòi 73k">Lavie vòi 73k</td><td class="num money ">—</td><td class="num money ">—</td><td class="center"><button class="icon-btn" title="Xem hồ sơ" onclick="hosoKhach('BV - 03860')">👤</button></td></tr><tr><td class="mono"><b>BV - 03929</b></td><td><span class="badge gray">BV</span></td><td class="center">K2</td><td><b>BV</b></td><td class="muted ell" title="Tầng 6 Nhà S4 463 Hoàng Hoa Thám">Tầng 6 Nhà S4 463 Hoàng Hoa Thám</td><td><div class="muted mono" style="margin-bottom:4px">—</div></td><td class="muted ell" title="Lavie up 70k">Lavie up 70k</td><td class="num money ">—</td><td class="num money ">—</td><td class="center"><button class="icon-btn" title="Xem hồ sơ" onclick="hosoKhach('BV - 03929')">👤</button></td></tr><tr><td class="mono"><b>BV - 04043</b></td><td><span class="badge gray">BV</span></td><td class="center">K2</td><td><b>Bệnh Viện Xanh Pôn</b></td><td class="muted ell" title="Nhà C Tầng 2 Phòng Công Nghệ Thông Tin 72 Nguyễn Thái Học">Nhà C Tầng 2 Phòng Công Nghệ Thông Tin 72 Nguyễn Thái Học</td><td><div class="muted mono" style="margin-bottom:4px">004 580 403</div><a class="btn-call" href="tel:004580403">📞 Gọi</a></td><td class="muted ell" title="Viva">Viva</td><td class="num money ">—</td><td class="num money ">—</td><td class="center"><button class="icon-btn" title="Xem hồ sơ" onclick="hosoKhach('BV - 04043')">👤</button></td></tr><tr><td class="mono"><b>C H - 01918</b></td><td><span class="badge gray">C H</span></td><td class="center">K2</td><td><b>NR</b></td><td class="muted ell" title="P301 Số 51 Kim Mã">P301 Số 51 Kim Mã</td><td><div class="muted mono" style="margin-bottom:4px">0976.727.228</div><a class="btn-call" href="tel:0976727228">📞 Gọi</a></td><td class="muted ell" title="Viva 69k">Viva 69k</td><td class="num money ">—</td><td class="num money ">—</td><td class="center"><button class="icon-btn" title="Xem hồ sơ" onclick="hosoKhach('C H - 01918')">👤</button></td></tr><tr><td class="mono"><b>C H - 01919</b></td><td><span class="badge gray">C H</span></td><td class="center">K2</td><td><b>VP MeTaWater</b></td><td class="muted ell" title="P701 Tòa Thapvit Tower 519 Kim Mã">P701 Tòa Thapvit Tower 519 Kim Mã</td><td><div class="muted mono" style="margin-bottom:4px">0369.859.912 <span class="muted">+1 số</span></div><a class="btn-call" href="tel:0369859912">📞 Gọi</a></td><td class="muted ell" title="lavie 72k">lavie 72k</td><td class="num money ">—</td><td class="num money ">—</td><td class="center"><button class="icon-btn" title="Xem hồ sơ" onclick="hosoKhach('C H - 01919')">👤</button></td></tr><tr><td class="mono"><b>CC - 03683</b></td><td><span class="badge gray">CC</span></td><td class="center">K12</td><td><b>CC</b></td><td class="muted ell" title="Chung cư 8-10, số 18 ngõ 101 Trích Sài">Chung cư 8-10, số 18 ngõ 101 Trích Sài</td><td><div class="muted mono" style="margin-bottom:4px">0362.845.434</div><a class="btn-call" href="tel:0362845434">📞 Gọi</a></td><td class="muted ell" title="Lavie vòi 69k">Lavie vòi 69k</td><td class="num money ">—</td><td class="num money ">—</td><td class="center"><button class="icon-btn" title="Xem hồ sơ" onclick="hosoKhach('CC - 03683')">👤</button></td></tr><tr><td class="mono"><b>CC - 03761</b></td><td><span class="badge gray">CC</span></td><td class="center">0</td><td><b>CC 48 Lê Văn Lương</b></td><td class="muted ell" title="Tầng 1">Tầng 1</td><td><div class="muted mono" style="margin-bottom:4px">0862.776.407</div><a class="btn-call" href="tel:0862776407">📞 Gọi</a></td><td class="muted ell" title="Miru vòi 45k + Cược">Miru vòi 45k + Cược</td><td class="num money ">—</td><td class="num money ">—</td><td class="center"><button class="icon-btn" title="Xem hồ sơ" onclick="hosoKhach('CC - 03761')">👤</button></td></tr><tr><td class="mono"><b>CC - 03870</b></td><td><span class="badge gray">CC</span></td><td class="center">0</td><td><b>CC Hei Tower</b></td><td class="muted ell" title="P 1512 Ngụy Như Kom Tum ( Ngau Ngã 4 Đèn Xanh Đỏ)">P 1512 Ngụy Như Kom Tum ( Ngau Ngã 4 Đèn Xanh Đỏ)</td><td><div class="muted mono" style="margin-bottom:4px">0932.685.868</div><a class="btn-call" href="tel:0932685868">📞 Gọi</a></td><td class="muted ell" title="Lavie up 72k">Lavie up 72k</td><td class="num money ">—</td><td class="num money ">—</td><td class="center"><button class="icon-btn" title="Xem hồ sơ" onclick="hosoKhach('CC - 03870')">👤</button></td></tr><tr><td class="mono"><b>CC - 03921</b></td><td><span class="badge gray">CC</span></td><td class="center">K2</td><td><b>NR</b></td><td class="muted ell" title="27 Thái Thịnh">27 Thái Thịnh</td><td><div class="muted mono" style="margin-bottom:4px">0982.155.222</div><a class="btn-call" href="tel:0982155222">📞 Gọi</a></td><td class="muted ell" title="Lavie vòi 73k">Lavie vòi 73k</td><td class="num money ">—</td><td class="num money ">—</td><td class="center"><button class="icon-btn" title="Xem hồ sơ" onclick="hosoKhach('CC - 03921')">👤</button></td></tr><tr><td class="mono"><b>CC - 03937</b></td><td><span class="badge gray">CC</span></td><td class="center">K2</td><td><b>CC Lancaster</b></td><td class="muted ell" title="P0817 1154 Đường Láng">P0817 1154 Đường Láng</td><td><div class="muted mono" style="margin-bottom:4px">0966.155.594</div><a class="btn-call" href="tel:0966155594">📞 Gọi</a></td><td class="muted ell" title="Lavie vòi 73k">Lavie vòi 73k</td><td class="num money ">—</td><td class="num money ">—</td><td class="center"><button class="icon-btn" title="Xem hồ sơ" onclick="hosoKhach('CC - 03937')">👤</button></td></tr><tr><td class="mono"><b>CH - 00006</b></td><td><span class="badge amber">CH</span></td><td class="center">K1</td><td><b>Cửa hàng Nhật Linh</b></td><td class="muted ell" title="127 Phùng Hưng">127 Phùng Hưng</td><td><div class="muted mono" style="margin-bottom:4px">0367.865.800 <span class="muted">+5 số</span></div><a class="btn-call" href="tel:0367865800">📞 Gọi</a></td><td class="muted ell" title="Morning Dew vòi">Morning Dew vòi</td><td class="num money ">—</td><td class="num money ">—</td><td class="center"><button class="icon-btn" title="Xem hồ sơ" onclick="hosoKhach('CH - 00006')">👤</button></td></tr><tr><td class="mono"><b>CH - 00015</b></td><td><span class="badge amber">CH</span></td><td class="center">K1</td><td><b>Cửa hàng</b></td><td class="muted ell" title="2B Phủ Doãn">2B Phủ Doãn</td><td><div class="muted mono" style="margin-bottom:4px">0989.620.222 <span class="muted">+4 số</span></div><a class="btn-call" href="tel:0989620222">📞 Gọi</a></td><td class="muted ell" title="VH vòi + Miru vòi giá 38k">VH vòi + Miru vòi giá 38k</td><td class="num money ">—</td><td class="num money ">—</td><td class="center"><button class="icon-btn" title="Xem hồ sơ" onclick="hosoKhach('CH - 00015')">👤</button></td></tr><tr><td class="mono"><b>CH - 00026</b></td><td><span class="badge amber">CH</span></td><td class="center">K1</td><td><b>Cửa hàng</b></td><td class="muted ell" title="71 Hàng Bạc">71 Hàng Bạc</td><td><div class="muted mono" style="margin-bottom:4px">0972.564.755</div><a class="btn-call" href="tel:0972564755">📞 Gọi</a></td><td class="muted ell" title="Lavie">Lavie</td><td class="num money ">—</td><td class="num money ">—</td><td class="center"><button class="icon-btn" title="Xem hồ sơ" onclick="hosoKhach('CH - 00026')">👤</button></td></tr><tr><td class="mono"><b>CH - 00028</b></td><td><span class="badge amber">CH</span></td><td class="center">K1</td><td><b>Cửa hàng</b></td><td class="muted ell" title="60 Bùi Ngọc Dương">60 Bùi Ngọc Dương</td><td><div class="muted mono" style="margin-bottom:4px">0848.792.799 <span class="muted">+1 số</span></div><a class="btn-call" href="tel:0848792799">📞 Gọi</a></td><td class="muted ell" title="Morning Dew vòi">Morning Dew vòi</td><td class="num money ">—</td><td class="num money ">—</td><td class="center"><button class="icon-btn" title="Xem hồ sơ" onclick="hosoKhach('CH - 00028')">👤</button></td></tr><tr><td class="mono"><b>CH - 00030</b></td><td><span class="badge amber">CH</span></td><td class="center">K1</td><td><b>Cửa hàng phụ kiện điện thoại</b></td><td class="muted ell" title="4 Bạch Mai">4 Bạch Mai</td><td><div class="muted mono" style="margin-bottom:4px">0904.638.888 <span class="muted">+6 số</span></div><a class="btn-call" href="tel:0904638888">📞 Gọi</a></td><td class="muted ell" title="Viva">Viva</td><td class="num money ">—</td><td class="num money ">—</td><td class="center"><button class="icon-btn" title="Xem hồ sơ" onclick="hosoKhach('CH - 00030')">👤</button></td></tr><tr><td class="mono"><b>CH - 00031</b></td><td><span class="badge amber">CH</span></td><td class="center">K1</td><td><b>Cửa hàng</b></td><td class="muted ell" title="112 Trần Cao Vân">112 Trần Cao Vân</td><td><div class="muted mono" style="margin-bottom:4px">0243.987.778 2 <span class="muted">+2 số</span></div><a class="btn-call" href="tel:02439877782">📞 Gọi</a></td><td class="muted ell" title="Viva">Viva</td><td class="num money ">—</td><td class="num money ">—</td><td class="center"><button class="icon-btn" title="Xem hồ sơ" onclick="hosoKhach('CH - 00031')">👤</button></td></tr><tr><td class="mono"><b>CH - 00042</b></td><td><span class="badge amber">CH</span></td><td class="center">K1</td><td><b>Cửa hàng Bảo Phong</b></td><td class="muted ell" title="39 Thịnh Yên">39 Thịnh Yên</td><td><div class="muted mono" style="margin-bottom:4px">0904.638.888 <span class="muted">+5 số</span></div><a class="btn-call" href="tel:0904638888">📞 Gọi</a></td><td class="muted ell" title="Viva">Viva</td><td class="num money ">—</td><td class="num money ">—</td><td class="center"><button class="icon-btn" title="Xem hồ sơ" onclick="hosoKhach('CH - 00042')">👤</button></td></tr><tr><td class="mono"><b>CH - 00048</b></td><td><span class="badge amber">CH</span></td><td class="center">K1</td><td><b>Cửa hàng sữa Mộc Châu</b></td><td class="muted ell" title="268 Kim Ngưu">268 Kim Ngưu</td><td><div class="muted mono" style="margin-bottom:4px">0966.708.355 <span class="muted">+3 số</span></div><a class="btn-call" href="tel:0966708355">📞 Gọi</a></td><td class="muted ell" title="VH vòi + Viva giá 65k">VH vòi + Viva giá 65k</td><td class="num money ">—</td><td class="num money ">—</td><td class="center"><button class="icon-btn" title="Xem hồ sơ" onclick="hosoKhach('CH - 00048')">👤</button></td></tr><tr><td class="mono"><b>CH - 00050</b></td><td><span class="badge amber">CH</span></td><td class="center">K1</td><td><b>Cửa hàng</b></td><td class="muted ell" title="72 Tây Sơn - Nha Khoa">72 Tây Sơn - Nha Khoa</td><td><div class="muted mono" style="margin-bottom:4px">0886.742.742</div><a class="btn-call" href="tel:0886742742">📞 Gọi</a></td><td class="muted ell" title="Lavie up">Lavie up</td><td class="num money ">—</td><td class="num money ">—</td><td class="center"><button class="icon-btn" title="Xem hồ sơ" onclick="hosoKhach('CH - 00050')">👤</button></td></tr><tr><td class="mono"><b>CH - 00057</b></td><td><span class="badge amber">CH</span></td><td class="center">K1</td><td><b>Cửa hàng</b></td><td class="muted ell" title="880 Bạch Đằng">880 Bạch Đằng</td><td><div class="muted mono" style="margin-bottom:4px">0327.815.555 <span class="muted">+2 số</span></div><a class="btn-call" href="tel:0327815555">📞 Gọi</a></td><td class="muted ell" title="Lavie">Lavie</td><td class="num money ">—</td><td class="num money ">—</td><td class="center"><button class="icon-btn" title="Xem hồ sơ" onclick="hosoKhach('CH - 00057')">👤</button></td></tr><tr><td class="mono"><b>CH - 00063</b></td><td><span class="badge amber">CH</span></td><td class="center">K1</td><td><b>Cửa hàng</b></td><td class="muted ell" title="651 Kim Ngưu">651 Kim Ngưu</td><td><div class="muted mono" style="margin-bottom:4px">0353.886.666 <span class="muted">+3 số</span></div><a class="btn-call" href="tel:0353886666">📞 Gọi</a></td><td class="muted ell" title="Viva">Viva</td><td class="num money ">—</td><td class="num money ">—</td><td class="center"><button class="icon-btn" title="Xem hồ sơ" onclick="hosoKhach('CH - 00063')">👤</button></td></tr><tr><td class="mono"><b>CH - 00067</b></td><td><span class="badge amber">CH</span></td><td class="center">K1</td><td><b>Cửa hàng</b></td><td class="muted ell" title="333 Kim Ngưu">333 Kim Ngưu</td><td><div class="muted mono" style="margin-bottom:4px">0356.938.555</div><a class="btn-call" href="tel:0356938555">📞 Gọi</a></td><td class="muted ell" title="Morning Dew vòi">Morning Dew vòi</td><td class="num money ">—</td><td class="num money ">—</td><td class="center"><button class="icon-btn" title="Xem hồ sơ" onclick="hosoKhach('CH - 00067')">👤</button></td></tr><tr><td class="mono"><b>CH - 00079</b></td><td><span class="badge amber">CH</span></td><td class="center">K1</td><td><b>Nhà Thuốc Phương Lê, Đầu Hồng Mai</b></td><td class="muted ell" title="Nhà Thuốc Phương Lê, Đầu Hồng Mai">Nhà Thuốc Phương Lê, Đầu Hồng Mai</td><td><div class="muted mono" style="margin-bottom:4px">0243.627.634 7</div><a class="btn-call" href="tel:02436276347">📞 Gọi</a></td><td class="muted ell" title="Morning Dew vòi">Morning Dew vòi</td><td class="num money ">—</td><td class="num money ">—</td><td class="center"><button class="icon-btn" title="Xem hồ sơ" onclick="hosoKhach('CH - 00079')">👤</button></td></tr><tr><td class="mono"><b>CH - 00083</b></td><td><span class="badge amber">CH</span></td><td class="center">K1</td><td><b>Quán bún Ngan</b></td><td class="muted ell" title="69 Hàng Thiếc">69 Hàng Thiếc</td><td><div class="muted mono" style="margin-bottom:4px">—</div></td><td class="muted ell" title="Morning Dew vòi">Morning Dew vòi</td><td class="num money ">—</td><td class="num money blue">2</td><td class="center"><button class="icon-btn" title="Xem hồ sơ" onclick="hosoKhach('CH - 00083')">👤</button></td></tr><tr><td class="mono"><b>CH - 00097</b></td><td><span class="badge amber">CH</span></td><td class="center">K1</td><td><b>Cửa hàng 10K</b></td><td class="muted ell" title="336 Bạch Mai">336 Bạch Mai</td><td><div class="muted mono" style="margin-bottom:4px">0356.938.555 <span class="muted">+10 số</span></div><a class="btn-call" href="tel:0356938555">📞 Gọi</a></td><td class="muted ell" title="Morning Dew vòi">Morning Dew vòi</td><td class="num money ">—</td><td class="num money ">—</td><td class="center"><button class="icon-btn" title="Xem hồ sơ" onclick="hosoKhach('CH - 00097')">👤</button></td></tr><tr><td class="mono"><b>CH - 00103</b></td><td><span class="badge amber">CH</span></td><td class="center">K1</td><td><b>Cửa hàng</b></td><td class="muted ell" title="66 Yên Phụ To">66 Yên Phụ To</td><td><div class="muted mono" style="margin-bottom:4px">0984.866.228 <span class="muted">+5 số</span></div><a class="btn-call" href="tel:0984866228">📞 Gọi</a></td><td class="muted ell" title="Viva">Viva</td><td class="num money ">—</td><td class="num money ">—</td><td class="center"><button class="icon-btn" title="Xem hồ sơ" onclick="hosoKhach('CH - 00103')">👤</button></td></tr><tr><td class="mono"><b>CH - 00104</b></td><td><span class="badge amber">CH</span></td><td class="center">K1</td><td><b>Cửa hàng</b></td><td class="muted ell" title="177 Hàng Bạc">177 Hàng Bạc</td><td><div class="muted mono" style="margin-bottom:4px">0243.266.866 2 <span class="muted">+1 số</span></div><a class="btn-call" href="tel:02432668662">📞 Gọi</a></td><td class="muted ell" title="Lavie">Lavie</td><td class="num money ">—</td><td class="num money ">—</td><td class="center"><button class="icon-btn" title="Xem hồ sơ" onclick="hosoKhach('CH - 00104')">👤</button></td></tr><tr><td class="mono"><b>CH - 00115</b></td><td><span class="badge amber">CH</span></td><td class="center">K1</td><td><b>Nhà thuốc</b></td><td class="muted ell" title="59 Trần Đại Nghĩa">59 Trần Đại Nghĩa</td><td><div class="muted mono" style="margin-bottom:4px">0961.727.988 <span class="muted">+2 số</span></div><a class="btn-call" href="tel:0961727988">📞 Gọi</a></td><td class="muted ell" title="Viva + thùng 500ml">Viva + thùng 500ml</td><td class="num money ">—</td><td class="num money ">—</td><td class="center"><button class="icon-btn" title="Xem hồ sơ" onclick="hosoKhach('CH - 00115')">👤</button></td></tr><tr><td class="mono"><b>CH - 00121</b></td><td><span class="badge amber">CH</span></td><td class="center">K1</td><td><b>Cửa hàng</b></td><td class="muted ell" title="193 Phố Huế">193 Phố Huế</td><td><div class="muted mono" style="margin-bottom:4px">0246.652.329 0 <span class="muted">+5 số</span></div><a class="btn-call" href="tel:02466523290">📞 Gọi</a></td><td class="muted ell" title="Lavie">Lavie</td><td class="num money ">—</td><td class="num money ">—</td><td class="center"><button class="icon-btn" title="Xem hồ sơ" onclick="hosoKhach('CH - 00121')">👤</button></td></tr><tr><td class="mono"><b>CH - 00140</b></td><td><span class="badge amber">CH</span></td><td class="center">K1</td><td><b>Cửa hàng</b></td><td class="muted ell" title="139 Minh Khai">139 Minh Khai</td><td><div class="muted mono" style="margin-bottom:4px">0986.345.470 <span class="muted">+1 số</span></div><a class="btn-call" href="tel:0986345470">📞 Gọi</a></td><td class="muted ell" title="Viva">Viva</td><td class="num money ">—</td><td class="num money ">—</td><td class="center"><button class="icon-btn" title="Xem hồ sơ" onclick="hosoKhach('CH - 00140')">👤</button></td></tr><tr><td class="mono"><b>CH - 00145</b></td><td><span class="badge amber">CH</span></td><td class="center">K1</td><td><b>Cửa hàng</b></td><td class="muted ell" title="336 Bà Triệu">336 Bà Triệu</td><td><div class="muted mono" style="margin-bottom:4px">0904.259.559</div><a class="btn-call" href="tel:0904259559">📞 Gọi</a></td><td class="muted ell" title="Lavie">Lavie</td><td class="num money ">—</td><td class="num money ">—</td><td class="center"><button class="icon-btn" title="Xem hồ sơ" onclick="hosoKhach('CH - 00145')">👤</button></td></tr><tr><td class="mono"><b>CH - 00150</b></td><td><span class="badge amber">CH</span></td><td class="center">K1</td><td><b>Cửa hàng Hoa Liti</b></td><td class="muted ell" title="27 Đại Cồ Việt">27 Đại Cồ Việt</td><td><div class="muted mono" style="margin-bottom:4px">0914.994.455 <span class="muted">+1 số</span></div><a class="btn-call" href="tel:0914994455">📞 Gọi</a></td><td class="muted ell" title="Lavie">Lavie</td><td class="num money ">—</td><td class="num money ">—</td><td class="center"><button class="icon-btn" title="Xem hồ sơ" onclick="hosoKhach('CH - 00150')">👤</button></td></tr><tr><td class="mono"><b>CH - 00154</b></td><td><span class="badge amber">CH</span></td><td class="center">K1</td><td><b>Cửa hàng</b></td><td class="muted ell" title="51 Phố Huế">51 Phố Huế</td><td><div class="muted mono" style="margin-bottom:4px">0963.449.996</div><a class="btn-call" href="tel:0963449996">📞 Gọi</a></td><td class="muted ell" title="Miru úp">Miru úp</td><td class="num money ">—</td><td class="num money ">—</td><td class="center"><button class="icon-btn" title="Xem hồ sơ" onclick="hosoKhach('CH - 00154')">👤</button></td></tr><tr><td class="mono"><b>CH - 00173</b></td><td><span class="badge amber">CH</span></td><td class="center">K12</td><td><b>Cửa hàng</b></td><td class="muted ell" title="472 Xã Đàn">472 Xã Đàn</td><td><div class="muted mono" style="margin-bottom:4px">0946.831.990 <span class="muted">+2 số</span></div><a class="btn-call" href="tel:0946831990">📞 Gọi</a></td><td class="muted ell" title="VH úp + VH vòi">VH úp + VH vòi</td><td class="num money ">—</td><td class="num money ">—</td><td class="center"><button class="icon-btn" title="Xem hồ sơ" onclick="hosoKhach('CH - 00173')">👤</button></td></tr><tr><td class="mono"><b>CH - 00176</b></td><td><span class="badge amber">CH</span></td><td class="center">K1</td><td><b>Cửa hàng tóc ChamRose</b></td><td class="muted ell" title="T8. Time City - ChamRose">T8. Time City - ChamRose</td><td><div class="muted mono" style="margin-bottom:4px">0963.451.197 <span class="muted">+9 số</span></div><a class="btn-call" href="tel:0963451197">📞 Gọi</a></td><td class="muted ell" title="Lavie">Lavie</td><td class="num money ">—</td><td class="num money ">—</td><td class="center"><button class="icon-btn" title="Xem hồ sơ" onclick="hosoKhach('CH - 00176')">👤</button></td></tr><tr><td class="mono"><b>CH - 00210</b></td><td><span class="badge amber">CH</span></td><td class="center">K1</td><td><b>Nhà thuốc</b></td><td class="muted ell" title="88 Mai Động">88 Mai Động</td><td><div class="muted mono" style="margin-bottom:4px">0904.033.989</div><a class="btn-call" href="tel:0904033989">📞 Gọi</a></td><td class="muted ell" title="Lavie">Lavie</td><td class="num money ">—</td><td class="num money ">—</td><td class="center"><button class="icon-btn" title="Xem hồ sơ" onclick="hosoKhach('CH - 00210')">👤</button></td></tr><tr><td class="mono"><b>CH - 00211</b></td><td><span class="badge amber">CH</span></td><td class="center">K1</td><td><b>Mỹ phẩm Hà Xuân</b></td><td class="muted ell" title="35 Hàng Ngang">35 Hàng Ngang</td><td><div class="muted mono" style="margin-bottom:4px">0357.158.081</div><a class="btn-call" href="tel:0357158081">📞 Gọi</a></td><td class="muted ell" title="Morning Dew vòi">Morning Dew vòi</td><td class="num money ">—</td><td class="num money ">—</td><td class="center"><button class="icon-btn" title="Xem hồ sơ" onclick="hosoKhach('CH - 00211')">👤</button></td></tr><tr><td class="mono"><b>CH - 00223</b></td><td><span class="badge amber">CH</span></td><td class="center">K1</td><td><b>Cửa hàng gạo</b></td><td class="muted ell" title="836 Bạch Đằng">836 Bạch Đằng</td><td><div class="muted mono" style="margin-bottom:4px">0917.253.816 <span class="muted">+1 số</span></div><a class="btn-call" href="tel:0917253816">📞 Gọi</a></td><td class="muted ell" title="Lavie">Lavie</td><td class="num money ">—</td><td class="num money ">—</td><td class="center"><button class="icon-btn" title="Xem hồ sơ" onclick="hosoKhach('CH - 00223')">👤</button></td></tr><tr><td class="mono"><b>CH - 00241</b></td><td><span class="badge amber">CH</span></td><td class="center">K1</td><td><b>Bếp Hưng Thịnh</b></td><td class="muted ell" title="218 Bạch Mai">218 Bạch Mai</td><td><div class="muted mono" style="margin-bottom:4px">0919.936.472 <span class="muted">+1 số</span></div><a class="btn-call" href="tel:0919936472">📞 Gọi</a></td><td class="muted ell" title="Viva">Viva</td><td class="num money ">—</td><td class="num money ">—</td><td class="center"><button class="icon-btn" title="Xem hồ sơ" onclick="hosoKhach('CH - 00241')">👤</button></td></tr><tr><td class="mono"><b>CH - 00254</b></td><td><span class="badge amber">CH</span></td><td class="center">K1</td><td><b>Cửa hàng</b></td><td class="muted ell" title="13B Thịnh Yên">13B Thịnh Yên</td><td><div class="muted mono" style="margin-bottom:4px">0243.976.227 8</div><a class="btn-call" href="tel:02439762278">📞 Gọi</a></td><td class="muted ell" title="Miru úp">Miru úp</td><td class="num money ">—</td><td class="num money ">—</td><td class="center"><button class="icon-btn" title="Xem hồ sơ" onclick="hosoKhach('CH - 00254')">👤</button></td></tr><tr><td class="mono"><b>CH - 00257</b></td><td><span class="badge amber">CH</span></td><td class="center">K1</td><td><b>Cửa hàng</b></td><td class="muted ell" title="37 Phạm Hồng Thái">37 Phạm Hồng Thái</td><td><div class="muted mono" style="margin-bottom:4px">0962.313.038 <span class="muted">+3 số</span></div><a class="btn-call" href="tel:0962313038">📞 Gọi</a></td><td class="muted ell" title="Lavie">Lavie</td><td class="num money ">—</td><td class="num money ">—</td><td class="center"><button class="icon-btn" title="Xem hồ sơ" onclick="hosoKhach('CH - 00257')">👤</button></td></tr><tr><td class="mono"><b>CH - 00275</b></td><td><span class="badge amber">CH</span></td><td class="center">K1</td><td><b>Cửa hàng</b></td><td class="muted ell" title="Số 2, Ngõ Hàng Chuối 2">Số 2, Ngõ Hàng Chuối 2</td><td><div class="muted mono" style="margin-bottom:4px">0973.805.425 <span class="muted">+3 số</span></div><a class="btn-call" href="tel:0973805425">📞 Gọi</a></td><td class="muted ell" title="Lavie">Lavie</td><td class="num money ">—</td><td class="num money ">—</td><td class="center"><button class="icon-btn" title="Xem hồ sơ" onclick="hosoKhach('CH - 00275')">👤</button></td></tr><tr><td class="mono"><b>CH - 00282</b></td><td><span class="badge amber">CH</span></td><td class="center">K1</td><td><b>Nha Khoa Thẩm Mỹ Hà Nội Cosmetic Dentail Center</b></td><td class="muted ell" title="75 Lý Thường Kiệt">75 Lý Thường Kiệt</td><td><div class="muted mono" style="margin-bottom:4px">0243.942.425 5</div><a class="btn-call" href="tel:02439424255">📞 Gọi</a></td><td class="muted ell" title="Lavie">Lavie</td><td class="num money ">—</td><td class="num money ">—</td><td class="center"><button class="icon-btn" title="Xem hồ sơ" onclick="hosoKhach('CH - 00282')">👤</button></td></tr><tr><td class="mono"><b>CH - 00288</b></td><td><span class="badge amber">CH</span></td><td class="center">K1</td><td><b>Cửa hàng phụ tùng oto</b></td><td class="muted ell" title="12A Nguyễn Huy Tự">12A Nguyễn Huy Tự</td><td><div class="muted mono" style="margin-bottom:4px">0243.972.506 8 <span class="muted">+2 số</span></div><a class="btn-call" href="tel:02439725068">📞 Gọi</a></td><td class="muted ell" title="Miru vòi">Miru vòi</td><td class="num money ">—</td><td class="num money ">—</td><td class="center"><button class="icon-btn" title="Xem hồ sơ" onclick="hosoKhach('CH - 00288')">👤</button></td></tr><tr><td class="mono"><b>CH - 00292</b></td><td><span class="badge amber">CH</span></td><td class="center">K1</td><td><b>Cửa hàng tóc</b></td><td class="muted ell" title="193 Ngõ Quỳnh">193 Ngõ Quỳnh</td><td><div class="muted mono" style="margin-bottom:4px">0243.863.700 5</div><a class="btn-call" href="tel:02438637005">📞 Gọi</a></td><td class="muted ell" title="Viva bình mới">Viva bình mới</td><td class="num money ">—</td><td class="num money ">—</td><td class="center"><button class="icon-btn" title="Xem hồ sơ" onclick="hosoKhach('CH - 00292')">👤</button></td></tr><tr><td class="mono"><b>CH - 00302</b></td><td><span class="badge amber">CH</span></td><td class="center">K1</td><td><b>Cửa hàng sửa xe máy</b></td><td class="muted ell" title="804 Minh Khai">804 Minh Khai</td><td><div class="muted mono" style="margin-bottom:4px">0934.573.695 <span class="muted">+4 số</span></div><a class="btn-call" href="tel:0934573695">📞 Gọi</a></td><td class="muted ell" title="Lavie">Lavie</td><td class="num money ">—</td><td class="num money ">—</td><td class="center"><button class="icon-btn" title="Xem hồ sơ" onclick="hosoKhach('CH - 00302')">👤</button></td></tr><tr><td class="mono"><b>CH - 00318</b></td><td><span class="badge amber">CH</span></td><td class="center">K1</td><td><b>Cửa hàng</b></td><td class="muted ell" title="Áo Mưa Vinh Ngà ( tầng 4 gần kho cũ 30m )">Áo Mưa Vinh Ngà ( tầng 4 gần kho cũ 30m )</td><td><div class="muted mono" style="margin-bottom:4px">0349.730.317</div><a class="btn-call" href="tel:0349730317">📞 Gọi</a></td><td class="muted ell" title="0">0</td><td class="num money ">—</td><td class="num money ">—</td><td class="center"><button class="icon-btn" title="Xem hồ sơ" onclick="hosoKhach('CH - 00318')">👤</button></td></tr><tr><td class="mono"><b>CH - 00321</b></td><td><span class="badge amber">CH</span></td><td class="center">K1</td><td><b>Cửa hàng</b></td><td class="muted ell" title="226 Bạch Mai ( tầng 1 )">226 Bạch Mai ( tầng 1 )</td><td><div class="muted mono" style="margin-bottom:4px">0937.899.226 <span class="muted">+4 số</span></div><a class="btn-call" href="tel:0937899226">📞 Gọi</a></td><td class="muted ell" title="Viva">Viva</td><td class="num money ">—</td><td class="num money ">—</td><td class="center"><button class="icon-btn" title="Xem hồ sơ" onclick="hosoKhach('CH - 00321')">👤</button></td></tr><tr><td class="mono"><b>CH - 00329</b></td><td><span class="badge amber">CH</span></td><td class="center">K1</td><td><b>Quán Cà Phê</b></td><td class="muted ell" title="16 Nguyễn Huy Tự ( Quán Cà Phê )">16 Nguyễn Huy Tự ( Quán Cà Phê )</td><td><div class="muted mono" style="margin-bottom:4px">0912.348.864 <span class="muted">+3 số</span></div><a class="btn-call" href="tel:0912348864">📞 Gọi</a></td><td class="muted ell" title="Morning Dew vòi + úp">Morning Dew vòi + úp</td><td class="num money ">—</td><td class="num money ">—</td><td class="center"><button class="icon-btn" title="Xem hồ sơ" onclick="hosoKhach('CH - 00329')">👤</button></td></tr></tbody>
-                <tfoot id="sokh-foot"><tr><td colspan="7">Trang 1/80 · hiển thị 50 / 3.989 khách</td><td class="num">50.333.184 ₫</td><td class="num">1.182</td><td></td></tr></tfoot>
+                <tfoot id="sokh-foot"><tr><td colspan="7">Trang 1/80 · hiển thị 50 / 3.999 khách</td><td class="num">70.075.184 ₫</td><td class="num">1.593</td><td></td></tr></tfoot>
               </table>
             </div>
-            <div class="pager" id="sokh-pager"><button disabled onclick="sokhPage(1)">«</button><button disabled onclick="sokhPage(0)">‹</button><button class="on" onclick="sokhPage(1)">1</button><button class="" onclick="sokhPage(2)">2</button><button class="" onclick="sokhPage(3)">3</button><span class="dim" style="padding:0 4px">…</span><button onclick="sokhPage(80)">80</button><button  onclick="sokhPage(2)">›</button><button  onclick="sokhPage(80)">»</button><span class="dim" style="margin-left:10px">Tổng 3.989 khách · 80 trang (50 khách/trang)</span></div>
-            <div class="split-2" style="margin-top:10px">
-              <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:13px 17px">
-                <b style="font-size:12.8px;color:#92400e">💰 Nợ tiền cao nhất</b>
-                <div id="sokh-topno" style="margin-top:7px"><div class="topno-row"><span>TH - 01926 · Phòng Học Sinh - Phòng Tổ </span><b class="money red">1.850.000 ₫</b></div><div class="topno-row"><span>CT - 01527 · NR</span><b class="money red">1.800.000 ₫</b></div><div class="topno-row"><span>NR - 02626 · NR</span><b class="money red">1.670.000 ₫</b></div><div class="topno-row"><span>CT - 01513 · Công ty</span><b class="money red">1.570.000 ₫</b></div><div class="topno-row"><span>công ty: cốc cốc - 02335 · Công ty: Cốc cốc</span><b class="money red">1.523.000 ₫</b></div><div class="topno-row"><span>CT - 00152 · NR</span><b class="money red">1.440.000 ₫</b></div></div>
-              </div>
-              <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:13px 17px">
-                <b style="font-size:12.8px;color:#1e40af">🫙 Nợ vỏ cao nhất</b>
-                <div id="sokh-topvo" style="margin-top:7px"><div class="topno-row"><span>TH - 01926 · Phòng Học Sinh - Phòng Tổ </span><b class="money blue">311 vỏ</b></div><div class="topno-row"><span>VP - 02932 · Cty H Plus</span><b class="money blue">74 vỏ</b></div><div class="topno-row"><span>CT - 00001 · NR</span><b class="money blue">39 vỏ</b></div><div class="topno-row"><span>VP - 02448 · Công Ty: CP APPOTA</span><b class="money blue">38 vỏ</b></div><div class="topno-row"><span>VP - 02527 · Công ty EVer</span><b class="money blue">37 vỏ</b></div><div class="topno-row"><span>CT - 01507 · Cục Phát Thanh Truyền hình</span><b class="money blue">33 vỏ</b></div></div>
-              </div>
-            </div>
+            <div class="pager" id="sokh-pager"><button disabled onclick="sokhPage(1)">«</button><button disabled onclick="sokhPage(0)">‹</button><button class="on" onclick="sokhPage(1)">1</button><button class="" onclick="sokhPage(2)">2</button><button class="" onclick="sokhPage(3)">3</button><span class="dim" style="padding:0 4px">…</span><button onclick="sokhPage(80)">80</button><button  onclick="sokhPage(2)">›</button><button  onclick="sokhPage(80)">»</button><span class="dim" style="margin-left:10px">Tổng 3.999 khách · 80 trang (50 khách/trang)</span></div>
           </div>
         </div>
+      </section>
 
       <!-- ==================== ORDER ==================== -->
       <section class="page" id="page-order">
@@ -1598,7 +1358,7 @@ setTimeout(function(){
     <div class="chip green">💵</div>
     <div>
       <div class="label">Giá trị đơn tháng</div>
-      <div class="value">8.575.000 ₫</div>
+      <div class="value">23.342.000 ₫</div>
       <div class="note">Tổng thành tiền các đơn</div>
     </div>
   </div><div class="stat">
@@ -1638,12 +1398,12 @@ setTimeout(function(){
               <tbody id="order-table"><tr>
       <td><b>PD2609-041</b><div class="muted"><span class="badge green" style="margin-top:3px">Đã giao</span></div></td>
       <td>29/09/2026</td>
-      <td class="muted">SP01</td>
-      <td><b>Bình nước tinh khiết 20L</b></td>
+      <td class="muted">Lav</td>
+      <td><b>Lavie</b></td>
       <td>Bình</td>
       <td class="num"><b>30</b></td>
-      <td class="num">22.000₫</td>
-      <td class="num money blue">660.000 ₫</td>
+      <td class="num">73.000₫</td>
+      <td class="num money blue">2.190.000 ₫</td>
       <td class="num">10</td>
       <td class="num">24</td>
       <td>Nguyễn Văn An</td>
@@ -1660,12 +1420,12 @@ setTimeout(function(){
     </tr><tr>
       <td><b>PD2609-040</b><div class="muted"><span class="badge green" style="margin-top:3px">Đã giao</span></div></td>
       <td>29/09/2026</td>
-      <td class="muted">SP03</td>
-      <td><b>Thùng nước 1.5L (12 chai)</b></td>
+      <td class="muted">Lav 1.5L</td>
+      <td><b>Lavie thùng 1.5L</b></td>
       <td>Thùng</td>
       <td class="num"><b>12</b></td>
-      <td class="num">65.000₫</td>
-      <td class="num money blue">780.000 ₫</td>
+      <td class="num">125.000₫</td>
+      <td class="num money blue">1.500.000 ₫</td>
       <td class="num">0</td>
       <td class="num">0</td>
       <td>Trần Thị Bích</td>
@@ -1682,12 +1442,12 @@ setTimeout(function(){
     </tr><tr>
       <td><b>PD2609-039</b><div class="muted"><span class="badge green" style="margin-top:3px">Đã giao</span></div></td>
       <td>29/09/2026</td>
-      <td class="muted">SP01</td>
-      <td><b>Bình nước tinh khiết 20L</b></td>
+      <td class="muted">Lav</td>
+      <td><b>Lavie</b></td>
       <td>Bình</td>
       <td class="num"><b>45</b></td>
-      <td class="num">22.000₫</td>
-      <td class="num money blue">990.000 ₫</td>
+      <td class="num">73.000₫</td>
+      <td class="num money blue">3.285.000 ₫</td>
       <td class="num">15</td>
       <td class="num">40</td>
       <td>Hoàng Văn Em</td>
@@ -1704,12 +1464,12 @@ setTimeout(function(){
     </tr><tr>
       <td><b>PD2609-038</b><div class="muted"><span class="badge blue" style="margin-top:3px">Đang giao</span></div></td>
       <td>29/09/2026</td>
-      <td class="muted">SP02</td>
-      <td><b>Bình nước khoáng 20L</b></td>
+      <td class="muted">Viv</td>
+      <td><b>Viva</b></td>
       <td>Bình</td>
       <td class="num"><b>20</b></td>
-      <td class="num">28.000₫</td>
-      <td class="num money blue">560.000 ₫</td>
+      <td class="num">75.000₫</td>
+      <td class="num money blue">1.500.000 ₫</td>
       <td class="num">8</td>
       <td class="num">18</td>
       <td>Nguyễn Văn An</td>
@@ -1726,12 +1486,12 @@ setTimeout(function(){
     </tr><tr>
       <td><b>PD2609-037</b><div class="muted"><span class="badge green" style="margin-top:3px">Đã giao</span></div></td>
       <td>28/09/2026</td>
-      <td class="muted">SP01</td>
-      <td><b>Bình nước tinh khiết 20L</b></td>
+      <td class="muted">Lav</td>
+      <td><b>Lavie</b></td>
       <td>Bình</td>
       <td class="num"><b>18</b></td>
-      <td class="num">22.000₫</td>
-      <td class="num money blue">396.000 ₫</td>
+      <td class="num">73.000₫</td>
+      <td class="num money blue">1.314.000 ₫</td>
       <td class="num">6</td>
       <td class="num">14</td>
       <td>Trần Thị Bích</td>
@@ -1748,12 +1508,12 @@ setTimeout(function(){
     </tr><tr>
       <td><b>PD2609-036</b><div class="muted"><span class="badge green" style="margin-top:3px">Đã giao</span></div></td>
       <td>28/09/2026</td>
-      <td class="muted">SP05</td>
-      <td><b>Bình nước 5L</b></td>
-      <td>Bình</td>
+      <td class="muted">Lav 5l</td>
+      <td><b>Lavie thùng 5l</b></td>
+      <td>Thùng</td>
       <td class="num"><b>25</b></td>
-      <td class="num">35.000₫</td>
-      <td class="num money blue">875.000 ₫</td>
+      <td class="num">110.000₫</td>
+      <td class="num money blue">2.750.000 ₫</td>
       <td class="num">0</td>
       <td class="num">20</td>
       <td>Hoàng Văn Em</td>
@@ -1770,12 +1530,12 @@ setTimeout(function(){
     </tr><tr>
       <td><b>PD2609-035</b><div class="muted"><span class="badge green" style="margin-top:3px">Đã giao</span></div></td>
       <td>28/09/2026</td>
-      <td class="muted">SP01</td>
-      <td><b>Bình nước tinh khiết 20L</b></td>
+      <td class="muted">Lav</td>
+      <td><b>Lavie</b></td>
       <td>Bình</td>
       <td class="num"><b>22</b></td>
-      <td class="num">22.000₫</td>
-      <td class="num money blue">484.000 ₫</td>
+      <td class="num">73.000₫</td>
+      <td class="num money blue">1.606.000 ₫</td>
       <td class="num">8</td>
       <td class="num">20</td>
       <td>Nguyễn Văn An</td>
@@ -1792,12 +1552,12 @@ setTimeout(function(){
     </tr><tr>
       <td><b>PD2609-034</b><div class="muted"><span class="badge green" style="margin-top:3px">Đã giao</span></div></td>
       <td>27/09/2026</td>
-      <td class="muted">SP02</td>
-      <td><b>Bình nước khoáng 20L</b></td>
+      <td class="muted">Viv</td>
+      <td><b>Viva</b></td>
       <td>Bình</td>
       <td class="num"><b>16</b></td>
-      <td class="num">28.000₫</td>
-      <td class="num money blue">448.000 ₫</td>
+      <td class="num">75.000₫</td>
+      <td class="num money blue">1.200.000 ₫</td>
       <td class="num">5</td>
       <td class="num">12</td>
       <td>Trần Thị Bích</td>
@@ -1814,12 +1574,12 @@ setTimeout(function(){
     </tr><tr>
       <td><b>PD2609-033</b><div class="muted"><span class="badge green" style="margin-top:3px">Đã giao</span></div></td>
       <td>27/09/2026</td>
-      <td class="muted">SP04</td>
-      <td><b>Thùng nước 500ml (24 chai)</b></td>
+      <td class="muted">Lav 500ml</td>
+      <td><b>Lavie thùng 500ml</b></td>
       <td>Thùng</td>
       <td class="num"><b>10</b></td>
-      <td class="num">78.000₫</td>
-      <td class="num money blue">780.000 ₫</td>
+      <td class="num">98.000₫</td>
+      <td class="num money blue">980.000 ₫</td>
       <td class="num">0</td>
       <td class="num">0</td>
       <td>Hoàng Văn Em</td>
@@ -1836,12 +1596,12 @@ setTimeout(function(){
     </tr><tr>
       <td><b>PD2609-032</b><div class="muted"><span class="badge green" style="margin-top:3px">Đã giao</span></div></td>
       <td>26/09/2026</td>
-      <td class="muted">SP01</td>
-      <td><b>Bình nước tinh khiết 20L</b></td>
+      <td class="muted">Lav</td>
+      <td><b>Lavie</b></td>
       <td>Bình</td>
       <td class="num"><b>14</b></td>
-      <td class="num">22.000₫</td>
-      <td class="num money blue">308.000 ₫</td>
+      <td class="num">73.000₫</td>
+      <td class="num money blue">1.022.000 ₫</td>
       <td class="num">5</td>
       <td class="num">10</td>
       <td>Nguyễn Văn An</td>
@@ -1858,12 +1618,12 @@ setTimeout(function(){
     </tr><tr>
       <td><b>PD2609-031</b><div class="muted"><span class="badge green" style="margin-top:3px">Đã giao</span></div></td>
       <td>26/09/2026</td>
-      <td class="muted">SP01</td>
-      <td><b>Bình nước tinh khiết 20L</b></td>
+      <td class="muted">Lav</td>
+      <td><b>Lavie</b></td>
       <td>Bình</td>
       <td class="num"><b>35</b></td>
-      <td class="num">22.000₫</td>
-      <td class="num money blue">770.000 ₫</td>
+      <td class="num">73.000₫</td>
+      <td class="num money blue">2.555.000 ₫</td>
       <td class="num">12</td>
       <td class="num">30</td>
       <td>Trần Thị Bích</td>
@@ -1880,12 +1640,12 @@ setTimeout(function(){
     </tr><tr>
       <td><b>PD2609-030</b><div class="muted"><span class="badge green" style="margin-top:3px">Đã giao</span></div></td>
       <td>25/09/2026</td>
-      <td class="muted">SP01</td>
-      <td><b>Bình nước tinh khiết 20L</b></td>
+      <td class="muted">Lav</td>
+      <td><b>Lavie</b></td>
       <td>Bình</td>
       <td class="num"><b>10</b></td>
-      <td class="num">22.000₫</td>
-      <td class="num money blue">220.000 ₫</td>
+      <td class="num">73.000₫</td>
+      <td class="num money blue">730.000 ₫</td>
       <td class="num">4</td>
       <td class="num">8</td>
       <td>Hoàng Văn Em</td>
@@ -1902,12 +1662,12 @@ setTimeout(function(){
     </tr><tr>
       <td><b>PD2609-029</b><div class="muted"><span class="badge green" style="margin-top:3px">Đã giao</span></div></td>
       <td>25/09/2026</td>
-      <td class="muted">SP06</td>
-      <td><b>Thùng nước 350ml (24 chai)</b></td>
+      <td class="muted">Lav 350ml</td>
+      <td><b>Lavie thùng 350ml</b></td>
       <td>Thùng</td>
       <td class="num"><b>8</b></td>
-      <td class="num">72.000₫</td>
-      <td class="num money blue">576.000 ₫</td>
+      <td class="num">95.000₫</td>
+      <td class="num money blue">760.000 ₫</td>
       <td class="num">0</td>
       <td class="num">0</td>
       <td>Trần Thị Bích</td>
@@ -1924,12 +1684,12 @@ setTimeout(function(){
     </tr><tr>
       <td><b>PD2609-028</b><div class="muted"><span class="badge green" style="margin-top:3px">Đã giao</span></div></td>
       <td>24/09/2026</td>
-      <td class="muted">SP02</td>
-      <td><b>Bình nước khoáng 20L</b></td>
+      <td class="muted">Viv</td>
+      <td><b>Viva</b></td>
       <td>Bình</td>
       <td class="num"><b>26</b></td>
-      <td class="num">28.000₫</td>
-      <td class="num money blue">728.000 ₫</td>
+      <td class="num">75.000₫</td>
+      <td class="num money blue">1.950.000 ₫</td>
       <td class="num">10</td>
       <td class="num">22</td>
       <td>Nguyễn Văn An</td>
@@ -1948,13 +1708,127 @@ setTimeout(function(){
     <td colspan="5">TỔNG CỘNG (14 phiếu)</td>
     <td class="num">291</td>
     <td></td>
-    <td class="num">8.575.000 ₫</td>
+    <td class="num">23.342.000 ₫</td>
     <td class="num">83</td>
     <td class="num">218</td>
     <td colspan="5"></td>
   </tr></tfoot>
             </table>
           </div>
+        </div>
+
+        <div id="invoice-zone" style="margin-top:24px">
+          <div class="section-title" style="margin-bottom:12px">🖨️ In hoá đơn · Danh sách khách hàng (Excel)</div>
+        <div class="inv-tools no-print">
+          <div class="inv-tool-card">
+            <h4>📂 DANH SÁCH KHÁCH HÀNG (Excel)</h4>
+            <div class="inv-file-row">
+              <input type="file" id="excelFile" accept=".xlsx,.xlsm,.xlsb,.xls,.csv,application/vnd.ms-excel.sheet.macroEnabled.12" onchange="docFileExcel(this)">
+              <button class="btn btn-primary btn-sm" onclick="xuatFileXlsm()">💾 Tải danh sách ra .xlsm</button>
+              <button class="btn btn-danger btn-sm" onclick="xoaDuLieuExcel()">🗑️ Xóa dữ liệu nạp từ Excel</button>
+            </div>
+            <div class="inv-status" id="statusExcel" style="margin-top:9px">Chưa nạp file — bấm chọn file .xlsm để đồng bộ khách hàng.</div>
+            <h4 style="margin-top:14px">✍️ Nhập thủ công khách hàng mới:</h4>
+            <div class="inv-file-row">
+              <input type="text" id="inputTenKH" placeholder="Tên khách hàng" style="width:170px;padding:8px 10px;border:1px solid var(--border);border-radius:9px">
+              <input type="text" id="inputSdtKH" placeholder="Số điện thoại" style="width:125px;padding:8px 10px;border:1px solid var(--border);border-radius:9px" oninput="xuLyFormatInputSdt(this)" maxlength="12">
+              <input type="text" id="inputDiachiKH" placeholder="Địa chỉ giao hàng" style="width:225px;padding:8px 10px;border:1px solid var(--border);border-radius:9px">
+              <button class="btn btn-green btn-sm" onclick="themKhachHangTrucTiep()">➕ Thêm mới</button>
+            </div>
+          </div>
+          <div class="inv-tool-card">
+            <h4>⚙️ CẤU HÌNH TRANG IN &amp; HOÁ ĐƠN</h4>
+            <div class="inv-cfg">
+              <div><label>Khổ giấy</label>
+                <select id="paperSizeSelect" onchange="apDungCauHinhIn()">
+                  <option value="A5">Giấy A5 (nhỏ gọn)</option>
+                  <option value="A4">Giấy A4 (khổ to)</option>
+                </select></div>
+              <div><label>Chiều giấy</label>
+                <select id="paperOrientationSelect" onchange="apDungCauHinhIn()">
+                  <option value="portrait">In dọc</option>
+                  <option value="landscape">In ngang</option>
+                </select></div>
+              <div><label>Ngày trên phiếu</label>
+                <input type="date" id="inv-date" onchange="capNhatNgayPhieu()" style="padding:8px 10px;border:1px solid var(--border);border-radius:9px"></div>
+            </div>
+            <div style="margin-top:13px">
+              <button class="btn-inphieu" id="btnPrintText" onclick="kichHoatLenhIn()">🖨️ In Hóa Đơn (A5 dọc)</button>
+            </div>
+            <div class="muted" style="font-size:11.8px;margin-top:10px;font-style:italic">
+              (Lựa chọn khổ giấy được tự động lưu và đồng bộ sang máy in · bấm In là in đúng phiếu bên dưới)
+            </div>
+          </div>
+        </div>
+
+        <div class="print-paper" id="invoiceMainBox">
+          <div class="phieu-head">
+            <div class="company">
+              <strong>Cty TNHH TMDV Nhím Kon - Nhà Phân Phối Lavie Hùng Liên</strong><br>
+              Địa chỉ: 2D Khâm Thiên, Đống Đa, HN<br>
+              Điện thoại: (024).666066.18 - Hotline: 0981.446.851<br>
+              Website: nhimkon.com
+            </div>
+            <div class="phieu-title">
+              <h3>PHIẾU BÁN HÀNG</h3>
+              <p>Hà Nội, ngày: <b id="phieu-ngay">—</b></p>
+            </div>
+          </div>
+
+          <div class="phieu-kh">
+            <div class="r">
+              <label>Khách Hàng:</label>
+              <select id="selectKhachHang" onchange="invCapNhatThongTin()"><option value="">-- Chọn khách hàng --</option></select>
+              <input type="text" id="searchPhone" placeholder="Gõ số đuôi tìm nhanh..." oninput="xuLyFormatInputSdt(this); invTimKiemKhach();" maxlength="12">
+            </div>
+            <div class="r"><label>Địa Chỉ:</label><span id="inv-diachi">...</span></div>
+            <div class="r"><label>Điện thoại:</label><span id="inv-sdt">...</span></div>
+            <div class="r"><label>Mã KH:</label><span id="phieu-makh" class="mono">...</span></div>
+          </div>
+
+          <div class="no-print" style="margin:9px 0">
+            <button class="btn btn-ghost btn-sm" onclick="invThemDong()">➕ Thêm hàng hóa</button>
+          </div>
+
+          <table class="phieu-table">
+            <thead>
+              <tr>
+                <th style="width:6%">STT</th>
+                <th style="width:34%">TÊN HÀNG HÓA</th>
+                <th style="width:11%">ĐV</th>
+                <th style="width:10%">SL</th>
+                <th style="width:16%">ĐƠN GIÁ</th>
+                <th style="width:15%">THÀNH TIỀN</th>
+                <th style="width:8%" class="no-print">XÓA</th>
+              </tr>
+            </thead>
+            <tbody id="danhSachHangHoaBody"><tr><td class="stt-cell" style="text-align:center;font-weight:700">1</td><td><select onchange="invChonSanPham(this)"><optgroup label="Nước Bình Các Loại"><option value="Lav" data-dv="Bình" data-gia="73000" title="Nước khoáng Lavie bình 19l">Lav · Lavie</option><option value="Viv" data-dv="Bình" data-gia="75000" title="Nước uống Viva 18.5l ( lavie vòi)">Viv · Viva</option><option value="vòi" data-dv="Bình" data-gia="45000" title="Nước uống Miru bình 19l">vòi · Miru bình vòi</option><option value="up" data-dv="Bình" data-gia="45000" title="Nước uống Miru bình 19l">up · Miru bình up</option><option value="Miru 550ml" data-dv="Thùng" data-gia="192000" title="Nước uống Mira Kiêm">Miru 550ml · Miru + Kiêm 550ml</option><option value="Lav voi" data-dv="Bình" data-gia="75000" title="Nước Khoáng Lavie có vòi">Lav voi · Lavie có vòi</option><option value="Lav 700ml" data-dv="Thùng" data-gia="105000" title="Nước Uống Chai Lavie 700ML">Lav 700ml · Lavie 700ml</option><option value="MOR up" data-dv="Bình" data-gia="25000" title="Nước Uống Morning Dew 19l">MOR up · MORNING up</option></optgroup><optgroup label="Nước Thùng Các Loại"><option value="Lav 5l" data-dv="Thùng" data-gia="110000" title="Nước khoáng Lavie thùng 5 Lít">Lav 5l · Lavie thùng 5l</option><option value="Lav 1.5L" data-dv="Thùng" data-gia="125000" title="Nước khoáng Lavie thùng 1.5 Lít">Lav 1.5L · Lavie thùng 1.5L</option><option value="Lav 500ml" data-dv="Thùng" data-gia="98000" title="Nước khoáng Lavie thùng 500ml">Lav 500ml · Lavie thùng 500ml</option><option value="Lav 350ml" data-dv="Thùng" data-gia="95000" title="Nước khoáng Lavie thùng 350ml">Lav 350ml · Lavie thùng 350ml</option><option value="Cóc350" data-dv="Bô" data-gia="25000" title="Lý Thủy Tinh 350ml ( có 2 chục)">Cóc350 · Cóc Lavie</option><option value="Aq 500ml" data-dv="Thùng" data-gia="110000" title="Nước suối Aquafina thùng 500ml">Aq 500ml · Aquafina thùng 500ml</option><option value="Aq 400ml" data-dv="Thùng" data-gia="160000" title="Nước khoáng Lavie premium 400ml">Aq 400ml · Nuoc Premium</option><option value="Lv+ 500ml" data-dv="Thùng" data-gia="130000" title="Nước khoáng Lavie + kiêm 500ml">Lv+ 500ml · Lavie + kiêm 500ml</option><option value="Mira 360ml" data-dv="Thùng" data-gia="144000" title="Nước uống Mira">Mira 360ml · Miru + Kiêm 360ml</option></optgroup></select></td><td><input type="text" class="txt-dv" value="Bình"></td><td><input type="number" class="txt-soluong" value="1" min="1" oninput="invTinhTong()"></td><td><select class="select-dongia" onchange="invTinhTong()"><option value="73000" selected>73.000</option><option value="50000">50.000</option><option value="55000">55.000</option><option value="60000">60.000</option><option value="65000">65.000</option><option value="75000">75.000</option><option value="45000">45.000</option><option value="192000">192.000</option><option value="105000">105.000</option><option value="25000">25.000</option><option value="110000">110.000</option><option value="125000">125.000</option><option value="98000">98.000</option><option value="95000">95.000</option><option value="160000">160.000</option><option value="130000">130.000</option><option value="144000">144.000</option></select></td><td class="thanh-tien">0</td><td class="no-print" style="text-align:center"><button class="btn-del-row" onclick="invXoaDong(this)">❌</button></td></tr></tbody>
+            <tfoot>
+              <tr>
+                <td colspan="5" style="text-align:right">TỔNG CỘNG THANH TOÁN:</td>
+                <td class="tong" id="tongCongTatCa">0</td>
+                <td class="no-print"></td>
+              </tr>
+            </tfoot>
+          </table>
+
+          <div class="phieu-foot">
+            <div class="sig"><strong>Người lập phiếu</strong><em>(Ký, ghi rõ họ tên)</em><div class="space"></div></div>
+            <div class="sig"><strong>Số vỏ trả / Nhân viên</strong><em>(Ký, ghi rõ họ tên)</em><div class="space"></div></div>
+          </div>
+
+          <div class="phieu-pay">
+            <div>
+              <strong>Mã khách hàng: <span id="pay-makh">—</span></strong><br>
+              Chuyển khoản với nội dung: <b>Mã khách hàng</b><br>
+              TK: LÊ TRỌNG HÙNG - ACB - 37392987
+            </div>
+            <div class="qrbox">
+              <img id="bankQR" src="" alt="Mã QR Chuyển Khoản">
+              <br><small id="qr-note">QR chuyển khoản</small>
+            </div>
+          </div>
+        </div>
         </div>
       </section>
 
@@ -2144,11 +2018,11 @@ setTimeout(function(){
       <div class="note">Thu 54,5 tr · Chi 35,7 tr</div>
     </div>
   </div><div class="stat">
-    <div class="chip blue">⚠️</div>
+    <div class="chip blue">📒</div>
     <div>
-      <div class="label">Tổng nợ phải thu</div>
-      <div class="value">19.742.000 ₫</div>
-      <div class="note">7 khách còn nợ</div>
+      <div class="label">Giao dịch trong ngày</div>
+      <div class="value">5 giao dịch</div>
+      <div class="note">Thu · chi · nợ trong ngày</div>
     </div>
   </div></div>
 
@@ -2262,7 +2136,6 @@ setTimeout(function(){
     <div class="mini-row"><span>📤 Tổng chi trong tháng</span><b class="money red">35.661.000 ₫</b></div>
     <div class="mini-row"><span>📒 Nợ ghi mới trong tháng</span><b class="money amber">3.544.000 ₫</b></div>
     <div class="mini-row"><span>🧾 Số giao dịch</span><b>34 giao dịch</b></div>
-    <div class="mini-row"><span>⚠️ Tổng nợ phải thu (lũy kế)</span><b class="money red">19.742.000 ₫</b></div>
     <div class="mini-row" style="background:#f0fdf4;border-radius:10px;padding:12px 14px;border:none;margin-top:8px">
       <b>Kết quả kinh doanh tháng 09/2026</b>
       <b class="money green" style="font-size:16px">18.800.000 ₫</b>
@@ -2353,14 +2226,14 @@ setTimeout(function(){
     <div>
       <div class="label">Số lạ (khách mới)</div>
       <div class="value">0 số</div>
-      <div class="note">Chưa có trong sổ khách hàng</div>
+      <div class="note">Chưa có trong hệ thống</div>
     </div>
   </div><div class="stat">
     <div class="chip violet">📒</div>
     <div>
-      <div class="label">Đối chiếu sổ KH</div>
-      <div class="value">3.989 khách</div>
-      <div class="note">Sổ Kho Láng Hạ T9/2026</div>
+      <div class="label">Đối chiếu khách hàng</div>
+      <div class="value">3.999 khách</div>
+      <div class="note">Đồng bộ với mục Khách hàng</div>
     </div>
   </div></div>
         <div class="card">
@@ -2402,119 +2275,6 @@ setTimeout(function(){
         </div>
       </section>
 
-      <!-- ==================== INVOICE ==================== -->
-      <section class="page" id="page-invoice">
-        <div class="inv-tools no-print">
-          <div class="inv-tool-card">
-            <h4>📂 DANH SÁCH KHÁCH HÀNG (Excel)</h4>
-            <div class="inv-file-row">
-              <input type="file" id="excelFile" accept=".xlsx,.xlsm,.xlsb,.xls,.csv,application/vnd.ms-excel.sheet.macroEnabled.12" onchange="docFileExcel(this)">
-              <button class="btn btn-primary btn-sm" onclick="xuatFileXlsm()">💾 Tải danh sách ra .xlsm</button>
-              <button class="btn btn-danger btn-sm" onclick="xoaDuLieuExcel()">🗑️ Xóa dữ liệu nạp từ Excel</button>
-            </div>
-            <div class="inv-status" id="statusExcel" style="margin-top:9px">Chưa nạp file — bấm chọn file .xlsm để đồng bộ khách hàng.</div>
-            <h4 style="margin-top:14px">✍️ Nhập thủ công khách hàng mới:</h4>
-            <div class="inv-file-row">
-              <input type="text" id="inputTenKH" placeholder="Tên khách hàng" style="width:170px;padding:8px 10px;border:1px solid var(--border);border-radius:9px">
-              <input type="text" id="inputSdtKH" placeholder="Số điện thoại" style="width:125px;padding:8px 10px;border:1px solid var(--border);border-radius:9px" oninput="xuLyFormatInputSdt(this)" maxlength="12">
-              <input type="text" id="inputDiachiKH" placeholder="Địa chỉ giao hàng" style="width:225px;padding:8px 10px;border:1px solid var(--border);border-radius:9px">
-              <button class="btn btn-green btn-sm" onclick="themKhachHangTrucTiep()">➕ Thêm mới</button>
-            </div>
-          </div>
-          <div class="inv-tool-card">
-            <h4>⚙️ CẤU HÌNH TRANG IN &amp; HOÁ ĐƠN</h4>
-            <div class="inv-cfg">
-              <div><label>Khổ giấy</label>
-                <select id="paperSizeSelect" onchange="apDungCauHinhIn()">
-                  <option value="A5">Giấy A5 (nhỏ gọn)</option>
-                  <option value="A4">Giấy A4 (khổ to)</option>
-                </select></div>
-              <div><label>Chiều giấy</label>
-                <select id="paperOrientationSelect" onchange="apDungCauHinhIn()">
-                  <option value="portrait">In dọc</option>
-                  <option value="landscape">In ngang</option>
-                </select></div>
-              <div><label>Ngày trên phiếu</label>
-                <input type="date" id="inv-date" onchange="capNhatNgayPhieu()" style="padding:8px 10px;border:1px solid var(--border);border-radius:9px"></div>
-            </div>
-            <div style="margin-top:13px">
-              <button class="btn-inphieu" id="btnPrintText" onclick="kichHoatLenhIn()">🖨️ In Hóa Đơn (A5 dọc)</button>
-            </div>
-            <div class="muted" style="font-size:11.8px;margin-top:10px;font-style:italic">
-              (Lựa chọn khổ giấy được tự động lưu và đồng bộ sang máy in · bấm In là in đúng phiếu bên dưới)
-            </div>
-          </div>
-        </div>
-
-        <div class="print-paper" id="invoiceMainBox">
-          <div class="phieu-head">
-            <div class="company">
-              <strong>Cty TNHH TMDV Nhím Kon - Nhà Phân Phối Lavie Hùng Liên</strong><br>
-              Địa chỉ: 2D Khâm Thiên, Đống Đa, HN<br>
-              Điện thoại: (024).666066.18 - Hotline: 0981.446.851<br>
-              Website: nhimkon.com
-            </div>
-            <div class="phieu-title">
-              <h3>PHIẾU BÁN HÀNG</h3>
-              <p>Hà Nội, ngày: <b id="phieu-ngay">—</b></p>
-            </div>
-          </div>
-
-          <div class="phieu-kh">
-            <div class="r">
-              <label>Khách Hàng:</label>
-              <select id="selectKhachHang" onchange="invCapNhatThongTin()"><option value="">-- Chọn khách hàng --</option></select>
-              <input type="text" id="searchPhone" placeholder="Gõ số đuôi tìm nhanh..." oninput="xuLyFormatInputSdt(this); invTimKiemKhach();" maxlength="12">
-            </div>
-            <div class="r"><label>Địa Chỉ:</label><span id="inv-diachi">...</span></div>
-            <div class="r"><label>Điện thoại:</label><span id="inv-sdt">...</span></div>
-            <div class="r"><label>Mã KH:</label><span id="phieu-makh" class="mono">...</span></div>
-          </div>
-
-          <div class="no-print" style="margin:9px 0">
-            <button class="btn btn-ghost btn-sm" onclick="invThemDong()">➕ Thêm hàng hóa</button>
-          </div>
-
-          <table class="phieu-table">
-            <thead>
-              <tr>
-                <th style="width:6%">STT</th>
-                <th style="width:34%">TÊN HÀNG HÓA</th>
-                <th style="width:11%">ĐV</th>
-                <th style="width:10%">SL</th>
-                <th style="width:16%">ĐƠN GIÁ</th>
-                <th style="width:15%">THÀNH TIỀN</th>
-                <th style="width:8%" class="no-print">XÓA</th>
-              </tr>
-            </thead>
-            <tbody id="danhSachHangHoaBody"></tbody>
-            <tfoot>
-              <tr>
-                <td colspan="5" style="text-align:right">TỔNG CỘNG THANH TOÁN:</td>
-                <td class="tong" id="tongCongTatCa">0</td>
-                <td class="no-print"></td>
-              </tr>
-            </tfoot>
-          </table>
-
-          <div class="phieu-foot">
-            <div class="sig"><strong>Người lập phiếu</strong><em>(Ký, ghi rõ họ tên)</em><div class="space"></div></div>
-            <div class="sig"><strong>Số vỏ trả / Nhân viên</strong><em>(Ký, ghi rõ họ tên)</em><div class="space"></div></div>
-          </div>
-
-          <div class="phieu-pay">
-            <div>
-              <strong>Mã khách hàng: <span id="pay-makh">—</span></strong><br>
-              Chuyển khoản với nội dung: <b>Mã khách hàng</b><br>
-              TK: LÊ TRỌNG HÙNG - ACB - 37392987
-            </div>
-            <div class="qrbox">
-              <img id="bankQR" src="" alt="Mã QR Chuyển Khoản">
-              <br><small id="qr-note">QR chuyển khoản</small>
-            </div>
-          </div>
-        </div>
-      </section>
 
     </div>
   </div>
@@ -2564,13 +2324,25 @@ const META_RAW = {"nKh":3989,"nKhCoNo":226,"tongNoTien":50333184,"nNoTien":99,"t
 ========================================================= */
 const SAMPLE = {
   products: [
-    {code:'SP01', name:'Bình nước tinh khiết 20L', unit:'Bình', price:22000},
-    {code:'SP02', name:'Bình nước khoáng 20L',    unit:'Bình', price:28000},
-    {code:'SP03', name:'Thùng nước 1.5L (12 chai)', unit:'Thùng', price:65000},
-    {code:'SP04', name:'Thùng nước 500ml (24 chai)', unit:'Thùng', price:78000},
-    {code:'SP05', name:'Bình nước 5L',             unit:'Bình', price:35000},
-    {code:'SP06', name:'Thùng nước 350ml (24 chai)', unit:'Thùng', price:72000}
+    {code:'Lav', name:'Lavie', desc:'Nước khoáng Lavie bình 19l', unit:'Bình', gianhap:56500, price:73000, group:'Nước Bình Các Loại'},
+    {code:'Viv', name:'Viva', desc:'Nước uống Viva 18.5l ( lavie vòi)', unit:'Bình', gianhap:58000, price:75000, group:'Nước Bình Các Loại'},
+    {code:'vòi', name:'Miru bình vòi', desc:'Nước uống Miru bình 19l', unit:'Bình', gianhap:24000, price:45000, group:'Nước Bình Các Loại'},
+    {code:'up', name:'Miru bình up', desc:'Nước uống Miru bình 19l', unit:'Bình', gianhap:24000, price:45000, group:'Nước Bình Các Loại'},
+    {code:'Miru 550ml', name:'Miru + Kiêm 550ml', desc:'Nước uống Mira Kiêm', unit:'Thùng', gianhap:150000, price:192000, group:'Nước Bình Các Loại'},
+    {code:'Lav voi', name:'Lavie có vòi', desc:'Nước Khoáng Lavie có vòi', unit:'Bình', gianhap:58500, price:75000, group:'Nước Bình Các Loại'},
+    {code:'Lav 700ml', name:'Lavie 700ml', desc:'Nước Uống Chai Lavie 700ML', unit:'Thùng', gianhap:85000, price:105000, group:'Nước Bình Các Loại'},
+    {code:'MOR up', name:'MORNING up', desc:'Nước Uống Morning Dew 19l', unit:'Bình', gianhap:10000, price:25000, group:'Nước Bình Các Loại'},
+    {code:'Lav 5l', name:'Lavie thùng 5l', desc:'Nước khoáng Lavie thùng 5 Lít', unit:'Thùng', gianhap:90000, price:110000, group:'Nước Thùng Các Loại'},
+    {code:'Lav 1.5L', name:'Lavie thùng 1.5L', desc:'Nước khoáng Lavie thùng 1.5 Lít', unit:'Thùng', gianhap:74000, price:125000, group:'Nước Thùng Các Loại'},
+    {code:'Lav 500ml', name:'Lavie thùng 500ml', desc:'Nước khoáng Lavie thùng 500ml', unit:'Thùng', gianhap:77000, price:98000, group:'Nước Thùng Các Loại'},
+    {code:'Lav 350ml', name:'Lavie thùng 350ml', desc:'Nước khoáng Lavie thùng 350ml', unit:'Thùng', gianhap:75000, price:95000, group:'Nước Thùng Các Loại'},
+    {code:'Cóc350', name:'Cóc Lavie', desc:'Lý Thủy Tinh 350ml ( có 2 chục)', unit:'Bô', gianhap:25000, price:25000, group:'Nước Thùng Các Loại'},
+    {code:'Aq 500ml', name:'Aquafina thùng 500ml', desc:'Nước suối Aquafina thùng 500ml', unit:'Thùng', gianhap:88000, price:110000, group:'Nước Thùng Các Loại'},
+    {code:'Aq 400ml', name:'Nuoc Premium', desc:'Nước khoáng Lavie premium 400ml', unit:'Thùng', gianhap:125000, price:160000, group:'Nước Thùng Các Loại'},
+    {code:'Lv+ 500ml', name:'Lavie + kiêm 500ml', desc:'Nước khoáng Lavie + kiêm 500ml', unit:'Thùng', gianhap:97000, price:130000, group:'Nước Thùng Các Loại'},
+    {code:'Mira 360ml', name:'Miru + Kiêm 360ml', desc:'Nước uống Mira', unit:'Thùng', gianhap:100000, price:144000, group:'Nước Thùng Các Loại'}
   ],
+
   staff: [
     {id:'NV01', name:'Nguyễn Văn An',    birth:1990, phone:'0912 345 678', role:'Giao hàng',            days:26, orders:186, bottles:1245, money:138250000},
     {id:'NV02', name:'Trần Thị Bích',    birth:1995, phone:'0987 654 321', role:'Giao hàng',            days:25, orders:172, bottles:1160, money:124600000},
@@ -2592,20 +2364,20 @@ const SAMPLE = {
     {id:'KH010', name:'Siêu thị Nhật Nam',    phone:'0243 888 9900', addr:'Số 479 Nguyễn Khang, Cầu Giấy, Hà Nội', bought:2210, freq:'30 lần/tháng', type:'Tất cả các loại',      shellOut:120, shellBack:2090, debt:8140000, paid:49120000, last:'2026-09-29'}
   ],
   orders: [
-    {id:'PD2609-041', date:'2026-09-29', pcode:'SP01', pname:'Bình nước tinh khiết 20L', unit:'Bình', qty:30, price:22000, shellOut:10, shellBack:24, staff:'Nguyễn Văn An', cus:'Công ty TNHH Minh Long', phone:'0243 556 7788', addr:'Tòa nhà Sunrise, 23 Nguyễn Tuân, Thanh Xuân, Hà Nội', status:'Đã giao'},
-    {id:'PD2609-040', date:'2026-09-29', pcode:'SP03', pname:'Thùng nước 1.5L (12 chai)', unit:'Thùng', qty:12, price:65000, shellOut:0, shellBack:0, staff:'Trần Thị Bích', cus:'Quán Phê Cà Phê', phone:'0904 556 677', addr:'Số 88 Lò Đúc, Hai Bà Trưng, Hà Nội', status:'Đã giao'},
-    {id:'PD2609-039', date:'2026-09-29', pcode:'SP01', pname:'Bình nước tinh khiết 20L', unit:'Bình', qty:45, price:22000, shellOut:15, shellBack:40, staff:'Hoàng Văn Em', cus:'Nhà hàng Sen Vàng', phone:'0982 334 455', addr:'Số 214 Âu Cơ, Tây Hồ, Hà Nội', status:'Đã giao'},
-    {id:'PD2609-038', date:'2026-09-29', pcode:'SP02', pname:'Bình nước khoáng 20L', unit:'Bình', qty:20, price:28000, shellOut:8, shellBack:18, staff:'Nguyễn Văn An', cus:'Phòng khám An Khang', phone:'0246 222 3344', addr:'Số 39 Thái Hà, Đống Đa, Hà Nội', status:'Đang giao'},
-    {id:'PD2609-037', date:'2026-09-28', pcode:'SP01', pname:'Bình nước tinh khiết 20L', unit:'Bình', qty:18, price:22000, shellOut:6, shellBack:14, staff:'Trần Thị Bích', cus:'Chị Nguyễn Thu Hà', phone:'0912 345 678', addr:'Số 12, ngõ 45 Phố Vọng, Hai Bà Trưng, Hà Nội', status:'Đã giao'},
-    {id:'PD2609-036', date:'2026-09-28', pcode:'SP05', pname:'Bình nước 5L', unit:'Bình', qty:25, price:35000, shellOut:0, shellBack:20, staff:'Hoàng Văn Em', cus:'Siêu thị Nhật Nam', phone:'0243 888 9900', addr:'Số 479 Nguyễn Khang, Cầu Giấy, Hà Nội', status:'Đã giao'},
-    {id:'PD2609-035', date:'2026-09-28', pcode:'SP01', pname:'Bình nước tinh khiết 20L', unit:'Bình', qty:22, price:22000, shellOut:8, shellBack:20, staff:'Nguyễn Văn An', cus:'Quán Phê Cà Phê', phone:'0904 556 677', addr:'Số 88 Lò Đúc, Hai Bà Trưng, Hà Nội', status:'Đã giao'},
-    {id:'PD2609-034', date:'2026-09-27', pcode:'SP02', pname:'Bình nước khoáng 20L', unit:'Bình', qty:16, price:28000, shellOut:5, shellBack:12, staff:'Trần Thị Bích', cus:'Anh Trần Quang Huy', phone:'0988 221 133', addr:'P.1204 CT2 Trung Hòa Nhân Chính, Cầu Giấy, Hà Nội', status:'Đã giao'},
-    {id:'PD2609-033', date:'2026-09-27', pcode:'SP04', pname:'Thùng nước 500ml (24 chai)', unit:'Thùng', qty:10, price:78000, shellOut:0, shellBack:0, staff:'Hoàng Văn Em', cus:'Anh Đỗ Minh Tuấn', phone:'0966 889 900', addr:'P.703 chung cư Golden West, Lê Văn Thiêm, Thanh Xuân', status:'Đã giao'},
-    {id:'PD2609-032', date:'2026-09-26', pcode:'SP01', pname:'Bình nước tinh khiết 20L', unit:'Bình', qty:14, price:22000, shellOut:5, shellBack:10, staff:'Nguyễn Văn An', cus:'Chị Đặng Thu Trang', phone:'0936 445 566', addr:'Số 17, ngõ 297 Đội Cấn, Ba Đình, Hà Nội', status:'Đã giao'},
-    {id:'PD2609-031', date:'2026-09-26', pcode:'SP01', pname:'Bình nước tinh khiết 20L', unit:'Bình', qty:35, price:22000, shellOut:12, shellBack:30, staff:'Trần Thị Bích', cus:'Nhà hàng Sen Vàng', phone:'0982 334 455', addr:'Số 214 Âu Cơ, Tây Hồ, Hà Nội', status:'Đã giao'},
-    {id:'PD2609-030', date:'2026-09-25', pcode:'SP01', pname:'Bình nước tinh khiết 20L', unit:'Bình', qty:10, price:22000, shellOut:4, shellBack:8, staff:'Hoàng Văn Em', cus:'Bà Lê Thị Mai', phone:'0915 778 899', addr:'Số 5, ngõ 168 Kim Ngưu, Hai Bà Trưng, Hà Nội', status:'Đã giao'},
-    {id:'PD2609-029', date:'2026-09-25', pcode:'SP06', pname:'Thùng nước 350ml (24 chai)', unit:'Thùng', qty:8, price:72000, shellOut:0, shellBack:0, staff:'Trần Thị Bích', cus:'Siêu thị Nhật Nam', phone:'0243 888 9900', addr:'Số 479 Nguyễn Khang, Cầu Giấy, Hà Nội', status:'Đã giao'},
-    {id:'PD2609-028', date:'2026-09-24', pcode:'SP02', pname:'Bình nước khoáng 20L', unit:'Bình', qty:26, price:28000, shellOut:10, shellBack:22, staff:'Nguyễn Văn An', cus:'Phòng khám An Khang', phone:'0246 222 3344', addr:'Số 39 Thái Hà, Đống Đa, Hà Nội', status:'Đã giao'}
+    {id:'PD2609-041', date:'2026-09-29', pcode:'Lav', pname:'Lavie', unit:'Bình', qty:30, price:73000, shellOut:10, shellBack:24, staff:'Nguyễn Văn An', cus:'Công ty TNHH Minh Long', phone:'0243 556 7788', addr:'Tòa nhà Sunrise, 23 Nguyễn Tuân, Thanh Xuân, Hà Nội', status:'Đã giao'},
+    {id:'PD2609-040', date:'2026-09-29', pcode:'Lav 1.5L', pname:'Lavie thùng 1.5L', unit:'Thùng', qty:12, price:125000, shellOut:0, shellBack:0, staff:'Trần Thị Bích', cus:'Quán Phê Cà Phê', phone:'0904 556 677', addr:'Số 88 Lò Đúc, Hai Bà Trưng, Hà Nội', status:'Đã giao'},
+    {id:'PD2609-039', date:'2026-09-29', pcode:'Lav', pname:'Lavie', unit:'Bình', qty:45, price:73000, shellOut:15, shellBack:40, staff:'Hoàng Văn Em', cus:'Nhà hàng Sen Vàng', phone:'0982 334 455', addr:'Số 214 Âu Cơ, Tây Hồ, Hà Nội', status:'Đã giao'},
+    {id:'PD2609-038', date:'2026-09-29', pcode:'Viv', pname:'Viva', unit:'Bình', qty:20, price:75000, shellOut:8, shellBack:18, staff:'Nguyễn Văn An', cus:'Phòng khám An Khang', phone:'0246 222 3344', addr:'Số 39 Thái Hà, Đống Đa, Hà Nội', status:'Đang giao'},
+    {id:'PD2609-037', date:'2026-09-28', pcode:'Lav', pname:'Lavie', unit:'Bình', qty:18, price:73000, shellOut:6, shellBack:14, staff:'Trần Thị Bích', cus:'Chị Nguyễn Thu Hà', phone:'0912 345 678', addr:'Số 12, ngõ 45 Phố Vọng, Hai Bà Trưng, Hà Nội', status:'Đã giao'},
+    {id:'PD2609-036', date:'2026-09-28', pcode:'Lav 5l', pname:'Lavie thùng 5l', unit:'Thùng', qty:25, price:110000, shellOut:0, shellBack:20, staff:'Hoàng Văn Em', cus:'Siêu thị Nhật Nam', phone:'0243 888 9900', addr:'Số 479 Nguyễn Khang, Cầu Giấy, Hà Nội', status:'Đã giao'},
+    {id:'PD2609-035', date:'2026-09-28', pcode:'Lav', pname:'Lavie', unit:'Bình', qty:22, price:73000, shellOut:8, shellBack:20, staff:'Nguyễn Văn An', cus:'Quán Phê Cà Phê', phone:'0904 556 677', addr:'Số 88 Lò Đúc, Hai Bà Trưng, Hà Nội', status:'Đã giao'},
+    {id:'PD2609-034', date:'2026-09-27', pcode:'Viv', pname:'Viva', unit:'Bình', qty:16, price:75000, shellOut:5, shellBack:12, staff:'Trần Thị Bích', cus:'Anh Trần Quang Huy', phone:'0988 221 133', addr:'P.1204 CT2 Trung Hòa Nhân Chính, Cầu Giấy, Hà Nội', status:'Đã giao'},
+    {id:'PD2609-033', date:'2026-09-27', pcode:'Lav 500ml', pname:'Lavie thùng 500ml', unit:'Thùng', qty:10, price:98000, shellOut:0, shellBack:0, staff:'Hoàng Văn Em', cus:'Anh Đỗ Minh Tuấn', phone:'0966 889 900', addr:'P.703 chung cư Golden West, Lê Văn Thiêm, Thanh Xuân', status:'Đã giao'},
+    {id:'PD2609-032', date:'2026-09-26', pcode:'Lav', pname:'Lavie', unit:'Bình', qty:14, price:73000, shellOut:5, shellBack:10, staff:'Nguyễn Văn An', cus:'Chị Đặng Thu Trang', phone:'0936 445 566', addr:'Số 17, ngõ 297 Đội Cấn, Ba Đình, Hà Nội', status:'Đã giao'},
+    {id:'PD2609-031', date:'2026-09-26', pcode:'Lav', pname:'Lavie', unit:'Bình', qty:35, price:73000, shellOut:12, shellBack:30, staff:'Trần Thị Bích', cus:'Nhà hàng Sen Vàng', phone:'0982 334 455', addr:'Số 214 Âu Cơ, Tây Hồ, Hà Nội', status:'Đã giao'},
+    {id:'PD2609-030', date:'2026-09-25', pcode:'Lav', pname:'Lavie', unit:'Bình', qty:10, price:73000, shellOut:4, shellBack:8, staff:'Hoàng Văn Em', cus:'Bà Lê Thị Mai', phone:'0915 778 899', addr:'Số 5, ngõ 168 Kim Ngưu, Hai Bà Trưng, Hà Nội', status:'Đã giao'},
+    {id:'PD2609-029', date:'2026-09-25', pcode:'Lav 350ml', pname:'Lavie thùng 350ml', unit:'Thùng', qty:8, price:95000, shellOut:0, shellBack:0, staff:'Trần Thị Bích', cus:'Siêu thị Nhật Nam', phone:'0243 888 9900', addr:'Số 479 Nguyễn Khang, Cầu Giấy, Hà Nội', status:'Đã giao'},
+    {id:'PD2609-028', date:'2026-09-24', pcode:'Viv', pname:'Viva', unit:'Bình', qty:26, price:75000, shellOut:10, shellBack:22, staff:'Nguyễn Văn An', cus:'Phòng khám An Khang', phone:'0246 222 3344', addr:'Số 39 Thái Hà, Đống Đa, Hà Nội', status:'Đã giao'}
   ],
   imports: [
     {id:'NK2609-021', date:'2026-09-29', type:'Bình 20L tinh khiết', qty:300, price:9500,  sup:'Cty TNHH Nước Tinh Khiết Aqua Vina', supAddr:'KCN Quang Minh, Mê Linh, Hà Nội', supPhone:'0243 776 8899'},
@@ -2726,7 +2498,7 @@ function loadDB(){
     const raw = localStorage.getItem(STORAGE_KEY);
     if(raw){
       const data = JSON.parse(raw);
-      ['products','staff','customers','orders','imports','finance','chart'].forEach(k => { if(data[k]) DB[k] = data[k]; });
+      ['staff','customers','orders','imports','finance','chart'].forEach(k => { if(data[k]) DB[k] = data[k]; });
       if(data.stock) DB.stock = data.stock;
     }
   } catch(e){}
@@ -2747,11 +2519,10 @@ const PAGE_META = {
   staff:    ['Nhân viên','Thông tin liên hệ, chấm công & hiệu suất giao hàng'],
   import:   ['Nhập bình nước','Số lượng, nhà phân phối theo ngày và theo tháng'],
   customer: ['Khách hàng','Thông tin mua hàng, vỏ cược và công nợ'],
-  order:    ['Đặt đơn hàng','Phiếu đặt / giao hàng cho khách'],
+  order:    ['Đơn hàng & Hoá đơn','Phiếu đặt / giao hàng · in hoá đơn · Excel'],
   stock:    ['Kho & vỏ bình','Tồn kho các loại bình và vỏ bình'],
   finance:  ['Thu · Chi · Nợ','Danh mục thu chi trong ngày và tổng kết tháng'],
-  call:     ['Cuộc gọi','Theo dõi & lịch sử cuộc gọi đến (chỉ hiển thị)'],
-  invoice:  ['Hoá đơn','Tải file Excel (.xlsm) · nạp danh sách · in phiếu bán hàng']
+  call:     ['Cuộc gọi','Theo dõi & lịch sử cuộc gọi đến (chỉ hiển thị)']
 };
 $('#nav').addEventListener('click', e => {
   const btn = e.target.closest('.nav-item');
@@ -2778,7 +2549,8 @@ function field(label, id, opts={}){
       ${(opts.options||[]).map(o => {
         const val = typeof o === 'string' ? o : o.v;
         const txt = typeof o === 'string' ? o : o.t;
-        return `<option value="${esc(val)}">${esc(txt)}</option>`;
+        const sel = (opts.value !== undefined && opts.value !== null && String(val) === String(opts.value)) ? ' selected' : '';
+        return `<option value="${esc(val)}"${sel}>${esc(txt)}</option>`;
       }).join('')}
     </select>`;
   } else if(opts.type === 'textarea'){
@@ -2805,7 +2577,7 @@ function openForm(type, index=null){
       field('Mã phiếu','f-id',{req:1, value:o?o.id:'PD'+todayISO().slice(2).replace(/-/g,'')+'-'+String(DB.orders.length+42).padStart(3,'0')}) +
       field('Ngày tháng','f-date',{type:'date', req:1, value:o?o.date:todayISO()}) +
       field('Mã hàng','f-pcode',{type:'select', req:1, onchange:'onProductChange()',
-        options: DB.products.map(p => ({v:p.code, t:p.code+' · '+p.name})), value:o?o.pcode:undefined}) +
+        options: DB.products.map(p => ({v:p.code, t:p.code + ' · ' + p.name + ' — ' + fmtN(p.price) + '₫'})), value:o?o.pcode:undefined}) +
       field('Tên hàng','f-pname',{req:1, value:o?o.pname:'', ph:'Nhập tên hàng'}) +
       field('Đơn vị tính','f-unit',{req:1, value:o?o.unit:'Bình'}) +
       field('Số lượng giao','f-qty',{type:'number', req:1, min:0, value:o?o.qty:'', ph:'0', oninput:'calcOrderTotal()'}) +
@@ -2821,7 +2593,15 @@ function openForm(type, index=null){
       field('Trạng thái','f-status',{type:'select', options:['Đã giao','Đang giao','Chờ xác nhận','Đã hủy'], value:o?o.status:undefined});
     $('#main-form').dataset.orderMode = '1';
     setTimeout(onProductChange, 0);
-    if(editing) setTimeout(() => { $('#f-pname').value = o.pname; $('#f-unit').value = o.unit; $('#f-price').value = o.price; calcOrderTotal(); }, 10);
+    if(editing) setTimeout(() => {
+      const pc = $('#f-pcode');
+      if (pc && o.pcode && ![].some.call(pc.options, x => x.value === o.pcode)) {
+        const op = document.createElement('option'); op.value = o.pcode; op.textContent = o.pcode + ' · ' + (o.pname || '');
+        pc.insertBefore(op, pc.firstChild);
+      }
+      if (pc) pc.value = o.pcode;
+      $('#f-pname').value = o.pname; $('#f-unit').value = o.unit; $('#f-price').value = o.price; calcOrderTotal();
+    }, 10);
     else setTimeout(onCustomerChange, 0);
   }
   else if(type === 'staff'){
@@ -3018,6 +2798,27 @@ function renderDashboard(){
     '🚚 Nhập kho <b>' + fmtN(DB.imports.length) + '</b> · ' +
     '💰 Sổ thu chi <b>' + fmtN(DB.finance.length) + '</b> · ' +
     '📞 Cuộc gọi <b>' + fmtN(CALL.list.length) + '</b>';
+
+  /* ---- CÔNG NỢ: chỉ hiển thị trên bảng điều khiển ---- */
+  const asofEl = $('#dash-debt-asof');
+  if (asofEl) asofEl.textContent = (typeof LH_META !== 'undefined' && LH_META.asof) ? LH_META.asof : '—';
+  const dcEl = $('#dash-debt-chips');
+  const khNoT = (typeof tatCaKhach === 'function' ? tatCaKhach() : LH).filter(c => c.noT > 0).length;
+  const khNoV = (typeof tatCaKhach === 'function' ? tatCaKhach() : LH).filter(c => c.noV > 0).length;
+  if (dcEl) dcEl.innerHTML = [
+    statCard('amber','⚠️','KH còn nợ tiền', fmtN(khNoT) + ' KH', 'Số khách đang còn nợ tiền',''),
+    statCard('red','💵','Tổng nợ tiền', fmtM(debtAll), 'Nợ của toàn bộ khách hàng',''),
+    statCard('violet','🫙','Tổng nợ vỏ', fmtN(sum(LH, c=>c.noV) + sum(DB.customers, c=>c.shellOut)) + ' vỏ', 'Vỏ bình khách đang nợ',''),
+    statCard('blue','📒','KH có nợ vỏ', fmtN(khNoV) + ' KH', 'Số khách còn nợ vỏ','')
+  ].join('');
+  const topNoT = (typeof tatCaKhach === 'function' ? tatCaKhach() : LH).filter(c => c.noT > 0).sort((a, b) => b.noT - a.noT).slice(0, 6);
+  const elNoT = $('#dash-no-tien');
+  if (elNoT) elNoT.innerHTML = topNoT.map(c =>
+    '<div class="topno-row"><span>' + esc(c.ma) + ' · ' + esc(String(c.ten || '—').slice(0, 26)) + '</span><b class="money red">' + fmtM(c.noT) + '</b></div>').join('') || '<div class="muted">Không có</div>';
+  const topNoV = (typeof tatCaKhach === 'function' ? tatCaKhach() : LH).filter(c => c.noV > 0).sort((a, b) => b.noV - a.noV).slice(0, 6);
+  const elNoV = $('#dash-no-vo');
+  if (elNoV) elNoV.innerHTML = topNoV.map(c =>
+    '<div class="topno-row"><span>' + esc(c.ma) + ' · ' + esc(String(c.ten || '—').slice(0, 26)) + '</span><b class="money blue">' + fmtN(c.noV) + ' vỏ</b></div>').join('') || '<div class="muted">Không có</div>';
 
   // Chart
   const max = Math.max(...DB.chart.map(c => Math.max(c.rev, c.cost)), 1);
@@ -3227,64 +3028,18 @@ function renderImportTable(){
    RENDER: KHÁCH HÀNG
 ========================================================= */
 function renderCustomers(){
-  const q = ($('#search-cus').value || '').toLowerCase();
-  const f = $('#filter-cus-debt').value;
-  const list = DB.customers.filter(c =>
-    (!q || (c.name + c.id + c.phone + c.addr).toLowerCase().includes(q)) &&
-    (!f || (f === 'debt' ? c.debt > 0 : c.shellOut > 0))
-  );
-
+  const all = tatCaKhach();
+  const coSdt = all.filter(c => (c._tel && c._tel.length) || c.sdt).length;
+  const nhomDem = {};
+  LH.forEach(c => { if (c.nhom) nhomDem[c.nhom] = (nhomDem[c.nhom] || 0) + 1; });
+  const nhomTop = Object.entries(nhomDem).sort((a, b) => b[1] - a[1])[0] || ['—', 0];
   $('#cus-stats').innerHTML = [
-    statCard('blue','🧑‍🤝‍🧑','Tổng khách hàng (mọi nguồn)', fmtN(LH.length + DB.customers.length) + ' KH', 'Sổ Láng Hạ ' + fmtN(LH.length) + ' · danh sách ' + fmtN(DB.customers.length),''),
-    statCard('amber','⚠️','Tổng tiền đang nợ', fmtM(sum(LH, c=>c.noT) + sum(DB.customers, c=>c.debt)), 'Sổ KH ' + fmtM(sum(LH, c=>c.noT)) + ' · danh sách ' + fmtM(sum(DB.customers, c=>c.debt)),''),
-    statCard('green','✅','Tổng tiền đã trả', fmtM(sum(DB.customers, c=>c.paid)), 'Lũy kế đã thanh toán',''),
-    statCard('violet','🫙','Vỏ đang cược / nợ vỏ', fmtN(sum(DB.customers, c=>c.shellOut) + sum(LH, c=>c.noV)) + ' vỏ', 'Danh sách ' + fmtN(sum(DB.customers, c=>c.shellOut)) + ' · Sổ KH ' + fmtN(sum(LH, c=>c.noV)),'')
+    statCard('blue','🧑‍🤝‍🧑','Tổng khách hàng', fmtN(all.length) + ' KH', 'Sổ Láng Hạ ' + fmtN(LH.length) + ' · danh sách khác ' + fmtN(DB.customers.length),''),
+    statCard('green','📱','Có số điện thoại', fmtN(coSdt) + ' KH', 'Tổng số điện thoại: ' + fmtN(sum(all, c => (c._tel || []).length)),''),
+    statCard('violet','🏷️','Nhóm đông nhất', esc(nhomTop[0]) + ' (' + fmtN(nhomTop[1]) + ')', 'Phân loại khách hàng theo nhóm',''),
+    statCard('amber','🗓️','Số liệu đến ngày', (typeof LH_META !== 'undefined' && LH_META.asof) ? LH_META.asof : '—', 'Sổ Kho Láng Hạ T9/2026','')
   ].join('');
-
-  $('#cus-table').innerHTML = list.map((c,i) => {
-    const gi = DB.customers.indexOf(c);
-    return `<tr>
-      <td>
-        <div class="name-cell">
-          <div class="avatar" style="background:${avatarColor(gi+2)}">${initials(c.name)}</div>
-          <div><div class="nm">${esc(c.name)}</div><div class="code">${esc(c.id)}</div></div>
-        </div>
-      </td>
-      <td>
-        <div class="muted" style="margin-bottom:4px">${esc(c.phone)}</div>
-        <a class="btn-call" href="${telHref(c.phone)}">📞 Gọi</a>
-      </td>
-      <td class="muted" style="max-width:220px">${esc(c.addr)}</td>
-      <td class="num money blue">${fmtN(c.bought)}</td>
-      <td><span class="badge violet">${esc(c.freq)}</span></td>
-      <td class="muted">${esc(c.type)}</td>
-      <td class="num"><b>${fmtN(c.shellOut)}</b></td>
-      <td class="num">${fmtN(c.shellBack)}</td>
-      <td class="num money ${c.debt>0?'red':'green'}">${fmtM(c.debt)}</td>
-      <td class="num money green">${fmtM(c.paid)}</td>
-      <td class="muted">${dmy(c.last)}</td>
-      <td class="center">
-        <button class="icon-btn" title="Sửa" onclick="openForm('customer', ${gi})">✏️</button>
-        <button class="icon-btn del" title="Xóa" onclick="deleteRec('customers', ${gi}, '${esc(c.name)}')">🗑️</button>
-      </td>
-    </tr>`;
-  }).join('') || emptyRow(12);
-
-  $('#cus-foot').innerHTML = `<tr>
-    <td colspan="3">TỔNG CỘNG (${list.length} khách hàng)</td>
-    <td class="num">${fmtN(sum(list, c=>c.bought))}</td>
-    <td colspan="2"></td>
-    <td class="num">${fmtN(sum(list, c=>c.shellOut))}</td>
-    <td class="num">${fmtN(sum(list, c=>c.shellBack))}</td>
-    <td class="num">${fmtM(sum(list, c=>c.debt))}</td>
-    <td class="num">${fmtM(sum(list, c=>c.paid))}</td>
-    <td colspan="2"></td>
-  </tr>`;
 }
-
-/* =========================================================
-   RENDER: ĐƠN HÀNG
-========================================================= */
 function renderOrders(){
   const q = ($('#search-order').value || '').toLowerCase();
   const date = $('#order-date-filter').value;
@@ -3424,7 +3179,7 @@ function renderFinance(){
     statCard('red','📤','Chi trong ngày', fmtM(chiDay), inDayAll.filter(t=>t.kind==='Chi').length + ' khoản chi',''),
     statCard('amber','📒','Nợ ghi trong ngày', fmtM(noDay), inDayAll.filter(t=>t.kind==='Nợ').length + ' khoản nợ mới',''),
     statCard('violet','💰','Thu - Chi tháng ' + month.split('-')[1], fmtM(thuM - chiM), `Thu ${fmtShort(thuM)} · Chi ${fmtShort(chiM)}`,''),
-    statCard('blue','⚠️','Tổng nợ phải thu', fmtM(debtTotal), DB.customers.filter(c=>c.debt>0).length + ' khách còn nợ','')
+    statCard('blue','📒','Giao dịch trong ngày', inDay.length + ' giao dịch', 'Thu · chi · nợ trong ngày','')
   ].join('');
 
   const kindBadge = k => k === 'Thu' ? 'green' : k === 'Chi' ? 'red' : 'amber';
@@ -3463,7 +3218,6 @@ function renderFinance(){
     <div class="mini-row"><span>📤 Tổng chi trong tháng</span><b class="money red">${fmtM(chiM)}</b></div>
     <div class="mini-row"><span>📒 Nợ ghi mới trong tháng</span><b class="money amber">${fmtM(noM)}</b></div>
     <div class="mini-row"><span>🧾 Số giao dịch</span><b>${inMonth.length} giao dịch</b></div>
-    <div class="mini-row"><span>⚠️ Tổng nợ phải thu (lũy kế)</span><b class="money red">${fmtM(debtTotal)}</b></div>
     <div class="mini-row" style="background:${thuM-chiM>=0?'#f0fdf4':'#fef2f2'};border-radius:10px;padding:12px 14px;border:none;margin-top:8px">
       <b>Kết quả kinh doanh tháng ${month.split('-')[1]}/${month.split('-')[0]}</b>
       <b class="money ${thuM-chiM>=0?'green':'red'}" style="font-size:16px">${fmtM(thuM-chiM)}</b>
@@ -3497,7 +3251,7 @@ function renderFinance(){
 ========================================================= */
 function renderAll(){
   $('#cnt-staff').textContent = DB.staff.length;
-  $('#cnt-cus').textContent = DB.customers.length;
+  $('#cnt-cus').textContent = fmtN(typeof tatCaKhach === 'function' ? tatCaKhach().length : DB.customers.length);
   $('#cnt-order').textContent = DB.orders.length;
   renderDashboard();
   renderStaff();
@@ -3547,6 +3301,19 @@ const LH = (typeof CUST_RAW !== 'undefined' ? CUST_RAW : []).map(r => ({
 }));
 const LH_META = (typeof META_RAW !== 'undefined' ? META_RAW : {});
 
+function tatCaKhach(){
+  const arr = LH.map(c => Object.assign({}, c, { nguon: 'lh' }));
+  DB.customers.forEach((c, i) => {
+    arr.push({
+      ma: c.id, nhom: (c.src === 'xlsm' ? 'XL' : 'KH'), kho: '—', ten: c.name, dia: c.addr,
+      sdt: c.phone, ghic: c.type || (c.src === 'xlsm' ? 'Nạp từ Excel' : ''),
+      noT: c.debt || 0, noV: c.shellOut || 0,
+      _tel: telsOf(c.phone), _s: norm([c.id, c.name, c.addr, c.phone, c.type].join(' ')),
+      nguon: 'db', idx: i
+    });
+  });
+  return arr;
+}
 function badgeNhom(n) {
   return ({ NR: 'green', VP: 'blue', CT: 'violet', CH: 'amber', CTY: 'blue', TH: 'gray', DL: 'red', KL: 'gray' })[n] || 'gray';
 }
@@ -3563,23 +3330,13 @@ function sokhInit() {
     (m.byKho || []).map(r => '<option value="' + esc(r[0]) + '">Kho ' + esc(r[0]) + ' (' + fmtN(r[1]) + ')</option>').join('');
 
   const sumEl = $('#sokh-summary');
+  const allKH = tatCaKhach();
   if (sumEl) sumEl.innerHTML = [
-    ['👥', 'Tổng khách hàng', fmtN(m.nKh || LH.length)],
-    ['⚠️', 'KH còn nợ tiền', fmtN(m.nNoTien || 0) + ' KH'],
-    ['💵', 'Tổng nợ tiền', fmtM(m.tongNoTien || 0)],
-    ['🫙', 'Tổng nợ vỏ', fmtN(m.tongNoVo || 0) + ' vỏ'],
-    ['📒', 'KH có nợ vỏ', fmtN(m.nNoVo || 0) + ' KH'],
+    ['👥', 'Tổng khách hàng', fmtN(allKH.length)],
+    ['📱', 'Có số điện thoại', fmtN(allKH.filter(c => (c._tel && c._tel.length) || c.sdt).length) + ' KH'],
+    ['🏷️', 'Nhóm / Kho', (m.byNhom && m.byNhom[0] ? m.byNhom[0][0] : '—') + ' · ' + (m.byKho && m.byKho[0] ? 'Kho ' + m.byKho[0][0] : '—')],
     ['🗓️', 'Số liệu đến ngày', m.asof || '—']
   ].map(x => '<div class="sokh-chip"><div class="v">' + x[2] + '</div><div class="l">' + x[0] + ' ' + x[1] + '</div></div>').join('');
-
-  const topT = LH.filter(c => c.noT > 0).sort((a, b) => b.noT - a.noT).slice(0, 6);
-  const elT = $('#sokh-topno');
-  if (elT) elT.innerHTML = topT.map(c =>
-    '<div class="topno-row"><span>' + esc(c.ma) + ' · ' + esc(String(c.ten || '—').slice(0, 26)) + '</span><b class="money red">' + fmtM(c.noT) + '</b></div>').join('') || '<div class="muted">Không có</div>';
-  const topV = LH.filter(c => c.noV > 0).sort((a, b) => b.noV - a.noV).slice(0, 6);
-  const elV = $('#sokh-topvo');
-  if (elV) elV.innerHTML = topV.map(c =>
-    '<div class="topno-row"><span>' + esc(c.ma) + ' · ' + esc(String(c.ten || '—').slice(0, 26)) + '</span><b class="money blue">' + fmtN(c.noV) + ' vỏ</b></div>').join('') || '<div class="muted">Không có</div>';
 
   sokhRefresh();
 }
@@ -3603,7 +3360,7 @@ function sokhRefresh() {
   SOKH.kho = $('#sokh-kho') ? $('#sokh-kho').value : '';
   SOKH.no = $('#sokh-no') ? $('#sokh-no').value : '';
   const toks = tach(norm(SOKH.q));
-  let v = LH.filter(r =>
+  let v = tatCaKhach().filter(r =>
     (!toks.length || toks.every(t => r._s.indexOf(t) >= 0)) &&
     (!SOKH.nhom || r.nhom === SOKH.nhom) &&
     (!SOKH.kho || r.kho === SOKH.kho) &&
@@ -3626,8 +3383,9 @@ function sokhRefresh() {
   $('#sokh-body').innerHTML = rows.map(c => {
     const t0 = c._tel[0] || '';
     const more = c._tel.length > 1 ? ' <span class="muted">+' + (c._tel.length - 1) + ' số</span>' : '';
+    const nguonBadge = c.nguon === 'db' ? (c.ghic === 'Nạp từ Excel' ? '<span class="badge blue" style="margin-left:5px">Excel</span>' : '<span class="badge gray" style="margin-left:5px">DS</span>') : '';
     return '<tr>' +
-      '<td class="mono"><b>' + esc(c.ma) + '</b></td>' +
+      '<td class="mono"><b>' + esc(c.ma) + '</b>' + nguonBadge + '</td>' +
       '<td><span class="badge ' + badgeNhom(c.nhom) + '">' + esc(c.nhom || '—') + '</span></td>' +
       '<td class="center">' + esc(c.kho || '—') + '</td>' +
       '<td><b>' + esc(c.ten || '—') + '</b></td>' +
@@ -3637,7 +3395,13 @@ function sokhRefresh() {
       '<td class="muted ell" title="' + esc(c.ghic || '') + '">' + esc(c.ghic || '—') + '</td>' +
       '<td class="num money ' + (c.noT > 0 ? 'red' : '') + '">' + (c.noT > 0 ? fmtM(c.noT) : '—') + '</td>' +
       '<td class="num money ' + (c.noV > 0 ? 'blue' : '') + '">' + (c.noV > 0 ? fmtN(c.noV) : '—') + '</td>' +
-      '<td class="center"><button class="icon-btn" title="Xem hồ sơ" onclick="hosoKhach(\'' + esc(c.ma) + '\')">👤</button></td>' +
+      '<td class="center">' +
+        '<button class="icon-btn" title="Xem hồ sơ" onclick="hosoKhach(\'' + esc(c.ma) + '\')">👤</button>' +
+        (c.nguon === 'db'
+          ? ' <button class="icon-btn" title="Sửa" onclick="openForm(\'customer\', ' + c.idx + ')">✏️</button>' +
+            ' <button class="icon-btn del" title="Xóa" onclick="deleteRec(\'customers\', ' + c.idx + ', \'' + esc(String(c.ten || c.ma).replace(/'/g, '')) + '\')">🗑️</button>'
+          : '') +
+      '</td>' +
       '</tr>';
   }).join('') || emptyRow(10);
 
@@ -4266,7 +4030,11 @@ function apDungCauHinhIn() {
 }
 function kichHoatLenhIn() {
   apDungCauHinhIn();
-  setTimeout(() => { window.print(); }, 60);
+  try { document.body.classList.add('printing-invoice'); } catch (e) {}
+  setTimeout(() => {
+    window.print();
+    setTimeout(() => { try { document.body.classList.remove('printing-invoice'); } catch (e) {} }, 400);
+  }, 60);
 }
 function taiCauHinhInCu() {
   const s = invDoc('print_cfg_size'), o = invDoc('print_cfg_orient');
@@ -4334,22 +4102,7 @@ function invCapNhatThongTin() {
 
 /* ---- hàng hoá trên phiếu ---- */
 function invSanPhamOptions() {
-  const mac = [
-    { ten: 'VIVA VÒI', dv: 'BÌNH', gia: 73000 },
-    { ten: 'LAVIE BÌNH 19L', dv: 'BÌNH', gia: 73000 },
-    { ten: 'AQUAFINA CHAI 500ML', dv: 'THÙNG', gia: 50000 },
-    { ten: 'AQUAFINA CHAI 350ML', dv: 'THÙNG', gia: 50000 },
-    { ten: 'AQUAFINA CHAI 1.5L', dv: 'THÙNG', gia: 65000 },
-    { ten: 'DASANI CHAI 500ML', dv: 'THÙNG', gia: 50000 },
-    { ten: 'TH TRUE WATER BÌNH 19L', dv: 'BÌNH', gia: 60000 },
-    { ten: 'TH TRUE WATER CHAI 500ML', dv: 'THÙNG', gia: 55000 },
-    { ten: 'COCA-COLA LON 320ML', dv: 'THÙNG', gia: 55000 },
-    { ten: 'PEPSI LON 320ML', dv: 'THÙNG', gia: 55000 }
-  ];
-  DB.products.forEach(p => {
-    if (!mac.some(m => norm(m.ten) === norm(p.name))) mac.push({ ten: p.name, dv: p.unit, gia: p.price });
-  });
-  return mac;
+  return DB.products.map(p => ({ ma: p.code, ten: p.name, desc: p.desc || '', dv: p.unit, gia: p.price, group: p.group || 'Khác' }));
 }
 function invGiaOptions(giaMacDinh) {
   const ds = [giaMacDinh, 73000, 50000, 55000, 60000, 65000];
@@ -4360,12 +4113,17 @@ function invGiaOptions(giaMacDinh) {
 }
 function invRowHtml() {
   const sp = invSanPhamOptions();
-  const first = sp[0];
+  const groups = {};
+  sp.forEach(p => { (groups[p.group] = groups[p.group] || []).push(p); });
+  const first = sp[0] || { ma: '', ten: '', dv: 'BÌNH', gia: 0 };
+  const opts = Object.keys(groups).map(g =>
+    '<optgroup label="' + esc(g) + '">' +
+    groups[g].map(p => '<option value="' + esc(p.ma) + '" data-dv="' + esc(p.dv) + '" data-gia="' + p.gia + '" title="' + esc(p.desc) + '">' +
+      esc(p.ma + ' · ' + p.ten) + '</option>').join('') +
+    '</optgroup>').join('');
   return '<tr>' +
     '<td class="stt-cell" style="text-align:center;font-weight:700">1</td>' +
-    '<td><select onchange="invChonSanPham(this)">' +
-      sp.map(p => '<option value="' + esc(p.ten) + '" data-dv="' + esc(p.dv) + '" data-gia="' + p.gia + '">' + esc(p.ten) + '</option>').join('') +
-    '</select></td>' +
+    '<td><select onchange="invChonSanPham(this)">' + opts + '</select></td>' +
     '<td><input type="text" class="txt-dv" value="' + esc(first.dv) + '"></td>' +
     '<td><input type="number" class="txt-soluong" value="1" min="1" oninput="invTinhTong()"></td>' +
     '<td><select class="select-dongia" onchange="invTinhTong()">' +
@@ -4528,5 +4286,6 @@ function dongBoTatCa(thongBao) {
   document.documentElement.classList.add('app-ready');
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a42637ce4b6f0890',t:'MTc5MDYzNDg5Mg=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+  
+
 </html>
